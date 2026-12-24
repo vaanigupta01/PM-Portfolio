@@ -56,7 +56,7 @@ function LogoRow({tools,size=22,gap=7,style={}}){return <div style={{display:"fl
 
 // ─── TAGS ─────────────────────────────────────────────────────────────────────
 const TC={plum:{bg:"rgba(155,45,94,.09)",fg:"#9B2D5E",bd:"rgba(155,45,94,.28)"},forest:{bg:"rgba(42,92,74,.09)",fg:"#2A5C4A",bd:"rgba(42,92,74,.26)"},coral:{bg:"rgba(216,93,58,.10)",fg:"#C45A32",bd:"rgba(216,93,58,.28)"}};
-const TM={"Enterprise Analytics":"plum","Analytics & Intelligence":"plum","Strategic Discovery":"plum","Discovery-Led":"plum","Consumer App":"forest","CRM":"forest","External Client":"forest","Retention & Trust":"forest","Engagement & VAS":"forest","Operations & Internal Tools":"coral","Operations":"coral","0→1":"coral","Personal Product Work":"coral","Research Stage":"coral"};
+const TM={"Decision Intelligence":"plum","AI Assistant":"plum","Field Sales":"forest","Analytics & Intelligence":"plum","Strategic Discovery":"plum","Discovery-Led":"plum","Consumer App":"forest","CRM":"forest","External Client":"forest","Retention & Trust":"forest","Engagement & VAS":"forest","Operations & Internal Tools":"coral","Operations":"coral","0→1":"coral","Personal Product Work":"coral","Research Stage":"coral"};
 function Tag({label}){const c=TC[TM[label]||"coral"];return <span style={{display:"inline-block",fontFamily:"var(--label)",fontSize:10.5,letterSpacing:".8px",textTransform:"uppercase",fontWeight:600,padding:"4px 11px",borderRadius:20,marginRight:6,marginBottom:6,background:c.bg,color:c.fg,border:`1px solid ${c.bd}`}}>{label}</span>;}
 
 // ─── HOOKS ────────────────────────────────────────────────────────────────────
@@ -334,21 +334,6 @@ footer{background:var(--ink);color:var(--iv);padding:40px 64px;display:flex;just
 
 // ─── NAV + HERO ───────────────────────────────────────────────────────────────
 function Toast({msg}){if(!msg)return null;return <div className="toast">{msg}</div>;}
-function DesktopBanner(){
-  const[show,setShow]=useState(true);
-  if(!show)return null;
-  return(
-    <>
-      <style>{`@media(min-width:1025px){.desk-banner{display:none!important;}}`}</style>
-      <div className="desk-banner" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:500,background:"var(--ink)",color:"rgba(250,247,241,.85)",padding:"12px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,borderTop:"1px solid rgba(255,255,255,.08)"}}>
-        <p style={{fontFamily:"var(--b)",fontSize:13,fontWeight:300,margin:0,lineHeight:1.5}}>
-          Big work deserves a big screen. <span style={{color:"rgba(250,247,241,.5)"}}>Best experienced on desktop.</span>
-        </p>
-        <button onClick={()=>setShow(false)} style={{background:"none",border:"1px solid rgba(255,255,255,.2)",color:"rgba(250,247,241,.6)",borderRadius:20,padding:"4px 14px",fontSize:12,fontFamily:"var(--l)",cursor:"pointer",flexShrink:0,letterSpacing:.5}}>Got it</button>
-      </div>
-    </>
-  );
-}
 function Nav(){
   const[sc,setSc]=useState(false);
   const[menuOpen,setMenuOpen]=useState(false);
@@ -410,7 +395,7 @@ function Hero(){
         <h1 className="hh" style={{animation:"fadeUp .6s ease .1s both"}}>Brewing product systems with an <em>obsessive quality bar</em> — from discovery to users</h1>
         <p className="hs" style={{animation:"fadeUp .6s ease .16s both"}}>15+ products and features shipped across consumer apps, internal CRMs, operations tooling and analytics platforms in PropTech and community tech — combining structured discovery, cross-functional execution, and a relentless insistence on getting it right to drive engagement, efficiency, and real outcomes.</p>
         <div className="hm" style={{animation:"fadeUp .6s ease .2s both"}}>
-          {[["15+","Products & Features Shipped"],["5K+","Tenants & Parents on the Parent App"],["~100%","Internal Adoption"],["~97%","On-time B2B Payments, up from 75%"]].map(([n,l])=>(
+          {[["15+","Products & Features Shipped"],["5K+","Users on the Consumer App"],["~100%","Internal Adoption"],["~97%","On-time B2B Payments, up from 75%"]].map(([n,l])=>(
             <div className="hmt" key={n}><div className="hmn">{n}</div><div className="hml">{l}</div></div>
           ))}
         </div>
@@ -471,6 +456,7 @@ function ProtoEmbed({url,label="Prototype",height=300,tool="v0"}){
 
 // ─── CASE CARDS ───────────────────────────────────────────────────────────────
 const SC={
+  fieldassist:{"--sc":"rgba(72,52,12,.93)","--sm":"rgba(72,52,12,.5)","--sch":"rgba(72,52,12,.97)","--smh":"rgba(72,52,12,.82)"},
   dashboards:{"--sc":"rgba(75,28,52,.93)","--sm":"rgba(75,28,52,.5)","--sch":"rgba(75,28,52,.97)","--smh":"rgba(75,28,52,.82)"},
   casa:{"--sc":"rgba(20,48,40,.93)","--sm":"rgba(20,48,40,.5)","--sch":"rgba(20,48,40,.97)","--smh":"rgba(20,48,40,.82)"},
   parentapp:{"--sc":"rgba(24,30,52,.93)","--sm":"rgba(24,30,52,.5)","--sch":"rgba(24,30,52,.97)","--smh":"rgba(24,30,52,.82)"},
@@ -478,11 +464,11 @@ const SC={
   b2b:{"--sc":"rgba(70,32,18,.93)","--sm":"rgba(70,32,18,.5)","--sch":"rgba(70,32,18,.97)","--smh":"rgba(70,32,18,.82)"},
 };
 const CASES=[
-  {id:"dashboards",feat:true,pill:<>Live · <strong>9 cities</strong></>,tags:["Enterprise Analytics","Strategic Discovery"],title:"HooLiv Analytics Platform",desc:"Built a 9-city analytics platform from scratch for a business that had the data but no way to see it.",tools:["ChatGPT","v0","Claude","Replit"],cta:"Explore the Data Layer",chips:["5 Live Dashboards","6 in Pipeline","C-Suite & City Heads"],imgs:[SS.collDash2,SS.collDash4,SS.unitEco2,SS.unitEco3]},
+  {id:"dashboards",feat:true,pill:<>Live · <strong>9 cities</strong></>,tags:["Decision Intelligence","Strategic Discovery"],title:"Enterprise Analytics Platform",desc:"Built a 9-city analytics platform from scratch for a business that had the data but no way to see it.",tools:["ChatGPT","v0","Claude","Replit"],cta:"Explore the Data Layer",chips:["5 Live Dashboards","6 in Pipeline","C-Suite & City Heads"],imgs:[SS.collDash2,SS.collDash4,SS.unitEco2,SS.unitEco3]},
   {id:"casa",pill:<><strong>~50</strong> screens</>,tags:["Consumer App","CRM","External Client"],title:"CASA Suite",desc:"Complete SaaS product suite for a Boston-based grad membership org — members-only app and full ops CRM, from zero.",tools:["Claude","Replit","Notion"],cta:"Walk Through the Build",chips:["15 app Screens","35 CRM Screens","Bespoke Product Ecosystem"],imgs:[SS.casaFirstScreen,SS.casaOnboard,SS.casaEvents,SS.casaEvDetail,SS.casaPerks,SS.casaBlog]},
   {id:"parentapp",pill:<><strong>5,000+</strong> users</>,tags:["Retention & Trust","0→1"],title:"HooLiv Parent App & Outpass System",desc:"Turned a trust deficit between families and student accommodation into a unified digital experience.",tools:["ChatGPT","Genspark","Figma"],cta:"Explore the Experience",hasVideo:true,chips:["Walkthrough Video","Trust Layer Design","Outpass Logic"]},
-  {id:"lms",pill:<><strong>~100%</strong> adoption</>,tags:["Org Operations","0→1"],title:"Leave Management System",desc:"Replaced a fully manual leave process with a full-stack LMS, and held the quality line to ship it right.",tools:["ChatGPT","v0","Replit"],cta:"See the Quality Bar",chips:["Mobile + Web","283 Employees · 9 Cities","~250 Requests / Month"],imgs:[SS.lmsDash,SS.lmsHistory,SS.lmsManage,SS.lmsRecord]},
-  {id:"b2b",pill:<><strong>~97%</strong> paid on time</>,tags:["Revenue Operations","Discovery-Led"],title:"B2B Customer Invoices Module",desc:"Found and standardised a recurring ops process that had never been looked at through a product lens.",tools:["ChatGPT","v0","Bolt"],cta:"Explore the Build",chips:["75% → ~97% On-time","50 B2B Clients","~10 min Saved / Invoice"],imgs:[SS.b2b1,SS.b2b2]},
+  {id:"fieldassist",pill:<>Live · <strong>Prototype</strong></>,tags:["AI Assistant","Field Sales"],title:"Sales Rep Assist",desc:"Tells a field rep how much each kirana should order before the summer rush, in words the shopkeeper trusts.",tools:["Claude","ChatGPT"],cta:"Try the Prototype",chips:["Explains Every Order","7 Safety Checks","3 Languages"],imgs:["/images/fa-landing.jpg","/images/fa-shop.jpg","/images/fa-schemes.jpg","/images/fa-order.jpg","/images/fa-placed.jpg","/images/fa-leaderboard.jpg","/images/fa-marathi.jpg"]},
+  {id:"b2b",pill:<><strong>~97%</strong> on time</>,tags:["Revenue Operations","Discovery-Led"],title:"B2B Customer Invoices Module",desc:"Found and standardised a recurring ops process that had never been looked at through a product lens.",tools:["ChatGPT","v0","Bolt"],cta:"Explore the Build",chips:["50 Clients","~10 min Saved / Invoice","DMAIC-Led"],imgs:[SS.b2b1,SS.b2b2]},
 ];
 
 // Phone-screen dimensions used for portrait cards
@@ -587,7 +573,7 @@ function LandCard({cs,onClick,showPRD=false,fillHeight=false}){
 function CaseCard({cs,onClick}){
   // Route to the right card shape based on case id
   if(cs.id==="parentapp") return <VideoCard cs={cs} onClick={onClick}/>;
-  if(cs.id==="casa"||cs.id==="lms") return <PhoneCard cs={cs} onClick={onClick}/>;
+  if(cs.id==="casa"||cs.id==="fieldassist") return <PhoneCard cs={cs} onClick={onClick}/>;
   if(cs.id==="dashboards"||cs.id==="b2b") return <LandCard cs={cs} onClick={onClick} showPRD={cs.id==="b2b"}/>;
   return null;
 }
@@ -596,7 +582,7 @@ function CaseGrid({cases,onClickCase}){
   const dash=cases.find(c=>c.id==="dashboards");
   const casa=cases.find(c=>c.id==="casa");
   const parent=cases.find(c=>c.id==="parentapp");
-  const lms=cases.find(c=>c.id==="lms");
+  const fa=cases.find(c=>c.id==="fieldassist");
   const b2b=cases.find(c=>c.id==="b2b");
   const G=GRID_GAP;
   const col1X=0;
@@ -618,9 +604,9 @@ function CaseGrid({cases,onClickCase}){
       <div style={{position:"absolute",top:dashTop,left:col1X,width:CW_LAND_W,height:CW_LAND_H,overflow:"hidden",borderRadius:16,willChange:"transform"}}>
         <LandCard cs={dash} onClick={()=>onClickCase(dash.id)} fillHeight/>
       </div>
-      {/* Swapped: this slot (shorter, col1) now shows LMS instead of CASA */}
+      {/* Shorter col1 slot: Sales Rep Assist (moved up from PM Thinking) */}
       <div style={{position:"absolute",top:casaTop,left:col1X,width:CW_PHONE_W,height:CW_PHONE_H,overflow:"hidden",borderRadius:16,willChange:"transform"}}>
-        <PhoneCard cs={lms} onClick={()=>onClickCase(lms.id)} fillHeight/>
+        <PhoneCard cs={fa} onClick={()=>onClickCase(fa.id)} fillHeight/>
       </div>
       <div style={{position:"absolute",top:parentTop,left:col2X,width:CW_PHONE_W,height:CW_PHONE_H,overflow:"hidden",borderRadius:16,willChange:"transform"}}>
         <VideoCard cs={parent} onClick={()=>onClickCase(parent.id)} fillHeight/>
@@ -1162,16 +1148,17 @@ function HorizScrollCarousel({images=[],before=[],after=[],videoSrc=null,cardW=1
 }
 
 const DM_CSS=`
-.dm-scope{margin:-8px 0 26px;padding:16px 18px 18px;background:var(--cream);border:1px solid var(--rule);border-radius:14px;display:flex;flex-direction:column;gap:14px;}
-.dm-scope-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.dm-scope-lb{font-family:var(--l);font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-mu);font-weight:600;width:100%;margin-bottom:-1px;}
-.dm-scope-lb b{color:var(--ink);font-weight:700;}
-.dm-live{display:inline-flex;align-items:center;gap:7px;font-family:var(--l);font-size:11.5px;font-weight:600;color:#fff;background:var(--forest);border:1px solid var(--forest);padding:4px 12px 4px 10px;border-radius:20px;white-space:nowrap;}
-.dm-live i{width:6px;height:6px;border-radius:50%;background:#8EE0B4;box-shadow:0 0 0 3px rgba(142,224,180,.25);display:block;}
-.dm-pipe{display:inline-flex;align-items:center;font-family:var(--l);font-size:11.5px;font-weight:500;color:var(--ink-mu);background:transparent;border:1px dashed #B8AE9F;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.dm-scope{margin-top:14px;display:flex;flex-direction:column;gap:7px;}
+.dm-scope-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.dm-scope-lb{font-family:var(--l);font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-mu);font-weight:700;margin-right:4px;min-width:62px;}
+.dm-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--l);font-size:10px;font-weight:600;color:#fff;background:var(--forest);padding:2px 9px 2px 7px;border-radius:12px;white-space:nowrap;}
+.dm-live i{width:5px;height:5px;border-radius:50%;background:#8EE0B4;display:block;}
+.dm-pipe{display:inline-flex;align-items:center;font-family:var(--l);font-size:10px;font-weight:500;color:var(--ink-mu);border:1px dashed #BDB3A4;padding:1px 8px;border-radius:12px;white-space:nowrap;}
+.dm-more{display:inline-flex;align-items:center;gap:4px;margin-top:2px;background:none;border:none;padding:0;cursor:pointer;font-family:var(--l);font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--plum);}
+.dm-more:hover{text-decoration:underline;}
 .dm-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--l);font-size:9.5px;font-weight:600;color:var(--forest);background:#E4EFE8;border:1px solid rgba(42,92,74,.28);padding:3px 10px 3px 8px;border-radius:18px;white-space:nowrap;}
 .dm-pill i{width:5px;height:5px;border-radius:50%;background:#2E9E6A;display:block;}
-.dm-judg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+.dm-judg{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:14px;}
 .dm-card{padding:14px 18px;background:var(--cream);border:1px solid var(--rule);border-radius:12px;}
 .dm-card h4{font-family:var(--h);font-size:14px;color:var(--ink);font-weight:600;margin:0 0 6px;}
 .dm-card p{font-size:12.5px;color:var(--ink-mu);line-height:1.65;font-weight:300;margin:0;}
@@ -1187,7 +1174,7 @@ const DM_CSS=`
 .dm-frac{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--l);font-size:11.5px;color:var(--ink-mid);text-align:center;line-height:1.4;}
 .dm-frac span:first-child{padding:0 6px 4px;border-bottom:1px solid var(--ink-mid);}
 .dm-frac span:last-child{padding-top:4px;}
-.dm-imp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.dm-imp{display:grid;grid-template-columns:1.1fr .95fr 1.25fr 1.2fr;gap:10px;}
 .dm-imp-c{padding:14px 15px;background:var(--cream);border:1px solid var(--rule);border-radius:12px;}
 .dm-imp-c.big{background:var(--plum);border-color:var(--plum);}
 .dm-imp-c.big .dm-imp-n{font-family:var(--h);font-size:30px;font-weight:600;color:#fff;line-height:1;margin-bottom:6px;}
@@ -1195,11 +1182,17 @@ const DM_CSS=`
 .dm-imp-t{font-family:var(--l);font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--forest);font-weight:700;margin-bottom:6px;}
 .dm-imp-c p{font-size:12px;color:var(--ink-mu);line-height:1.6;font-weight:300;margin:0;}
 @media(max-width:900px){.dm-imp{grid-template-columns:1fr 1fr;}}
+.dm-proxy .dm-more{margin-top:10px;}
 @media(max-width:640px){.dm-judg,.dm-imp{grid-template-columns:1fr;}}
 `;
 
 const DM_LIVE=["Collections","Occupancy","Unit Economics"];
 const DM_PIPE=["Expenses","Property Leads","Tenant Leads","Support Tickets","Services","Revenue"];
+
+function DMMore({children}){
+  const[o,setO]=useState(false);
+  return(<>{o&&children}<button type="button" className="dm-more" onClick={()=>setO(v=>!v)}>{o?"Show less ↑":"Read more ↓"}</button></>);
+}
 
 function DashModal(){return(<>
   <style>{DM_CSS}</style>
@@ -1214,21 +1207,21 @@ function DashModal(){return(<>
   <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
       <div>
-        <div className="moov">Enterprise Analytics Platform · Stakeholder-Led Discovery</div>
-        <h2 className="moti" style={{marginBottom:5}}>HooLiv Analytics Platform</h2>
+        <div className="moov">Decision Intelligence · Stakeholder-Led Discovery</div>
+        <h2 className="moti" style={{marginBottom:5}}>Enterprise Analytics Platform</h2>
         <p className="mosu" style={{marginBottom:0}}>One analytics layer for a 9-city coliving business, owned end to end: discovery, requirements, data logic, product decisions and delivery.</p>
+        <div className="dm-scope">
+          <div className="dm-scope-row"><span className="dm-scope-lb">Live · 5</span>{DM_LIVE.map(t=><span key={t} className="dm-live"><i/>{t}</span>)}</div>
+          <div className="dm-scope-row"><span className="dm-scope-lb">Pipeline</span>{DM_PIPE.map(t=><span key={t} className="dm-pipe">{t}</span>)}</div>
+        </div>
       </div>
       <div className="modal-head-tools" style={{textAlign:"right",flexShrink:0}}>
         <div style={{fontFamily:"var(--l)",fontSize:9,letterSpacing:1.5,textTransform:"uppercase",color:"var(--ink-mu)",marginBottom:6}}>Built with</div>
         <LogoRow tools={["ChatGPT","v0","Claude","Replit","Excel"]} size={24}/>
       </div>
     </div>
-    <div className="dm-scope">
-      <div className="dm-scope-row"><span className="dm-scope-lb"><b>Live</b> · 5 dashboards</span>{DM_LIVE.map(t=><span key={t} className="dm-live"><i/>{t}</span>)}</div>
-      <div className="dm-scope-row"><span className="dm-scope-lb"><b>In the pipeline</b> · 6 modules</span>{DM_PIPE.map(t=><span key={t} className="dm-pipe">{t}</span>)}</div>
-    </div>
-    <div className="mose"><h3 className="mosh">The Problem</h3><div className="mot"><p>HooLiv operates across thousands of tenants, B2B partners and multi-layered financial flows spanning 9 cities and 50 properties, but leadership was navigating all of it without a single analytics layer.</p><p>A CRM existed with data tables, but the previous collections MIS within it went largely unused. Analytics, graphs and actionable insights were completely missing. Occupancy was being checked at an individual city or property level, manually. Unit economics had never been pulled together in one place.</p><p>Founders and region and city heads were making pricing, capacity and collections decisions without structured data to back them. The gap wasn't a data gap. It was a visibility and synthesis gap, and an ambiguous, organisation-wide one. I took it on independently, with no brief to work from.</p></div></div>
-    <div className="mose"><h3 className="mosh">My Discovery Process</h3><div className="mot"><p>My first decision was not to build a generic, one-size-fits-all MIS. A founder weighing expansion and a city head chasing vacant beds need different answers from the same data. So I ran discovery across every management layer: the founding team (CEO, CDAIO, CSO, COO), region and city heads, wardens, and the operations and finance teams, starting from the decisions each role needed to make and working back to the data that would support them.</p><p>I translated those diverse decision-making needs into a unified analytics product architecture: role-specific dashboards under one analytics layer. For each one, I personally defined every metric, calculation, data source, visualisation, filter and drill-down in dense, structured requirements tables.</p><p>I then led stakeholder review sessions for every dashboard, presenting the full interactive prototype, walking each stakeholder through every chart and filter, fielding queries, capturing feedback, and aligning on what success looked like before engineering wrote a single line of code. These weren't just sign-offs. They were where assumption mismatches surfaced, operational concepts got refined, and the real decision-making logic got embedded into what I was building.</p></div></div>
+    <div className="mose"><h3 className="mosh">The Problem</h3><div className="mot"><p>HooLiv operates across thousands of tenants, B2B partners and multi-layered financial flows spanning 9 cities and 50 properties, but leadership was navigating all of it without a single analytics layer.</p><DMMore><p>The CRM held the data, but the previous collections MIS within it went largely unused. Actionable insights were completely missing. Occupancy was being checked at an individual city or property level, manually. Unit economics had never been pulled together in one place.</p><p>Founders and region and city heads were making pricing, capacity and collections calls without structured evidence. The data existed. Visibility and synthesis didn't. It was an ambiguous, organisation-wide problem, and I took it on independently, with no brief to work from.</p></DMMore></div></div>
+    <div className="mose"><h3 className="mosh">My Discovery Process</h3><div className="mot"><p>My first decision was not to build a generic, one-size-fits-all MIS. A founder weighing expansion and a city head chasing vacant beds need different answers from the same data. So I ran discovery across every management layer: the founding team (CEO, CDAIO, CSO, COO), region and city heads, wardens, and the operations and finance teams, starting from the decisions each role needed to make and working back to the data that would support them.</p><DMMore><p>I translated those diverse decision-making needs into a unified analytics product architecture: role-specific dashboards under one analytics layer. For each one, I personally defined every metric, calculation, data source, visualisation, filter and drill-down in dense, structured requirements tables.</p><p>I then led stakeholder review sessions for every dashboard, presenting the full interactive prototype, walking each stakeholder through every chart and filter, fielding queries, capturing feedback, and aligning on what success looked like before engineering wrote a single line of code. These weren't just sign-offs. They were where assumption mismatches surfaced, operational concepts got refined, and the real decision-making logic got embedded into what I was building.</p></DMMore></div></div>
     <div className="mose">
       <div style={{borderRadius:10,overflow:"hidden",height:240}}>
         <HorizScrollCarousel images={[SS.collDash1,SS.collDash3,SS.collDash4,SS.unitEco3,SS.unitEco2,SS.collDash2,SS.unitEco1]} cardH={240} cardW={400} landscape/>
@@ -1237,24 +1230,24 @@ function DashModal(){return(<>
     <div className="mose"><h3 className="mosh">Questioning Every Metric</h3>
       <div className="mot"><p>I owned the metric taxonomy, calculation logic, data modelling and information architecture, and a requirement was never something to transcribe. For every metric I asked whether it should exist, whether the data could support it, whether the calculation held up, whether the chart said the right thing, and whether anyone would act on it. Metrics earned their place on decision-making value, data reliability and actionability.</p></div>
       <div className="dm-judg">
-        <div className="dm-card"><h4>Rationalised the metric set</h4><p>Where two metrics looked related, I tested whether each drove a different decision. Metrics that repeated information or changed no decision were cut. The pruning carried on late into the build, as in the Occupancy MIS dashboard:</p>
+        <div className="dm-card"><h4>Rationalised the metric set</h4><p>Where two metrics looked related, I tested whether each drove a different decision. Metrics that repeated information or changed no decision were cut. The hardest cuts came early, while the requirements were still taking shape. Lighter refinements carried on late into the build, as in the Occupancy MIS dashboard:</p>
           <div className="dm-cuts">
             <div className="dm-cut"><em>Merged</em><span><s>Occupancy by Property & Category</s> into Tenant Profile Insights</span></div>
             <div className="dm-cut"><em>Removed</em><span><s>Churn vs Occupancy Impact</s>, as churn is tracked on its own in Occupancy Management</span></div>
-            <div className="dm-cut"><em>Removed</em><span><s>Occupancy Trend Analysis</s>, keeping only the forecast graph</span></div>
           </div>
         </div>
         <div className="dm-card"><h4>Translated business concepts into technical specifications</h4><p>I studied actual JSON documents from the database, investigated the underlying fields, and worked with engineering and CRM users to identify which data points could reliably represent each business metric.</p></div>
       </div>
       <div className="dm-proxy">
         <div className="dm-proxy-ey">When the data didn't exist: renewals</div>
-        <p>Leadership needed to track tenant renewals. Tracing the metric back, I found the organisation had never collected the data to measure them. Defining a metric and having the data to measure it are two different problems. Rather than ship a number that looked right and wasn't, I studied the actual data, worked it through with engineering and city heads, and designed a proxy the existing data could support:</p>
+        <p>Leadership needed to track tenant renewals. Tracing the metric back, I found the organisation had never collected the data to measure them.</p>
+        <DMMore><p style={{marginTop:8}}>Defining a metric and having the data to measure it are two different problems. Rather than ship a number that looked right and wasn't, I studied the actual data, worked it through with engineering and city heads, and designed a proxy the existing data could support:</p>
         <div className="dm-formula"><span className="dm-formula-n">Retained Occupancy %</span><span style={{color:"var(--ink-mu)"}}>=</span><span className="dm-frac"><span>Occupied beds this month that were also occupied last month</span><span>Occupied beds last month</span></span></div>
-        <p>It now stands in for renewals, giving leadership a retention signal the business could not measure before.</p>
+        <p>It now stands in for renewals, giving leadership a retention signal the business could not measure before.</p></DMMore>
       </div>
     </div>
     <div className="mose"><h3 className="mosh">What I Built</h3>
-      {[{name:"Collections Dashboard",tag:"Live",desc:"Real-time dues overview: total outstanding, invoiced, collected vs pending, commitment schedules, city-wise breakdown, status distribution, B2B dues by client. Used daily by founders, ops heads, finance and accounts across 9 cities and 50 properties.",proto:"https://v0-ticket-management-dashboard-seven.vercel.app/",sheet:"https://docs.google.com/spreadsheets/d/1f-xiqVAy6od058FkY0Cfn5u24ev5FsYLHhaW48dWifo/edit"},
+      {[{name:"Collections Dashboard",tag:"Live",desc:"Real-time dues overview: total outstanding, invoiced, collected vs pending, commitment schedules, city-wise breakdown, status distribution, B2B dues by client.",proto:"https://v0-ticket-management-dashboard-seven.vercel.app/",sheet:"https://docs.google.com/spreadsheets/d/1f-xiqVAy6od058FkY0Cfn5u24ev5FsYLHhaW48dWifo/edit"},
         {name:"Occupancy MIS Dashboard",tag:"Live",desc:"Designed for strategic review and planning: tenant mix and profile insights, pricing impact, city-level benchmarking and occupancy forecasting. Built for founders and regional leadership.",proto:"https://v0-occupmisdashboard-wireframe.vercel.app/occupancy-mis",sheet:"https://docs.google.com/spreadsheets/d/1f-xiqVAy6od058FkY0Cfn5u24ev5FsYLHhaW48dWifo/edit?gid=1314828671"},
         {name:"Occupancy Heat Map Dashboard",tag:"Live",desc:"Built for city ops heads who need to act, not just review: property and room-level live monitoring, allocation status, mismatch detection, red-flag alerts and bed-type splits.",proto:"https://v0-occupancy-heatmap-dashboard.vercel.app/",sheet:"https://docs.google.com/spreadsheets/d/1f-xiqVAy6od058FkY0Cfn5u24ev5FsYLHhaW48dWifo/edit?gid=1724728013"},
         {name:"Occupancy Management Dashboard",tag:"Live",desc:"Live check-in and checkout tracking, retention and churn signals, and daily accountability metrics for on-ground ops teams.",proto:"https://v0-occupancy-management-dashboard.vercel.app/",sheet:"https://docs.google.com/spreadsheets/d/1f-xiqVAy6od058FkY0Cfn5u24ev5FsYLHhaW48dWifo/edit?gid=1752378348"},
@@ -1267,13 +1260,13 @@ function DashModal(){return(<>
         </div>
       ))}
     </div>
-    <div className="mose"><h3 className="mosh">How I Led the Build</h3><div className="mot"><p>Throughout every build, I owned the translation of business requirements into implementation logic, working across data, design and engineering: making real-time product decisions as edge cases emerged, checking whether engineering had interpreted the intended logic correctly, and maintaining the intent of what each chart is actually supposed to tell its reader.</p><p>I ran QA, UAT and data validation on every dashboard before it went live, catching data mapping errors, calculation discrepancies, filter logic issues and UI inconsistencies. Every dashboard going live goes through the same rigorous pass.</p><p>I prototyped the live dashboards in v0 and Replit, and used ChatGPT and Claude to spec 10+ more across the pipeline modules, from drill-downs to role-based access.</p></div></div>
+    <div className="mose"><h3 className="mosh">How I Led the Build</h3><div className="mot"><p>Throughout every build, I owned the translation of business requirements into implementation logic, working across data, design and engineering: making real-time product decisions as edge cases emerged, checking whether engineering had interpreted the intended logic correctly, and maintaining the intent of what each chart is actually supposed to tell its reader.</p><DMMore><p>I ran QA, UAT and data validation on every dashboard before it went live, catching data mapping errors, calculation discrepancies, filter logic issues and UI inconsistencies. Every dashboard going live goes through the same rigorous pass.</p><p>I prototyped the live dashboards in v0 and Replit, and used ChatGPT and Claude to spec 10+ more across the pipeline modules, from drill-downs to role-based access.</p></DMMore></div></div>
     <div className="mose"><h3 className="mosh">Impact</h3>
       <div className="dm-imp">
         <div className="dm-imp-c big"><div className="dm-imp-n">40+</div><p>metrics defined across the 5 live dashboards, each mapped to its calculation logic, data source and visualisation.</p></div>
         <div className="dm-imp-c"><div className="dm-imp-t">Adoption</div><p>All five live dashboards adopted by the stakeholder groups they were built for.</p></div>
         <div className="dm-imp-c"><div className="dm-imp-t">Operational dependency</div><p>Collections runs on the Collections Dashboard. Used daily across leadership, ops, finance and accounts, the process would stall without it.</p></div>
-        <div className="dm-imp-c"><div className="dm-imp-t">Organisational visibility</div><p>One view across collections, occupancy and unit economics for 9 cities and 50 properties, flagging issues down to beds vacant 60+ days.</p></div>
+        <div className="dm-imp-c"><div className="dm-imp-t">Organisational visibility</div><p>One view of collections, occupancy and unit economics across 9 cities and 50 properties, down to beds vacant 60+ days.</p></div>
       </div>
       <div className="imp" style={{marginTop:12}}><p>I didn't just create reporting interfaces. I built an analytics foundation that lets every layer of the organisation, from founders to on-ground ops, make better-informed operational and strategic decisions. And for the first time, the founders can answer the question that underpins every expansion decision in coliving: <strong>are we actually making money per bed?</strong></p></div>
     </div>
@@ -1281,7 +1274,7 @@ function DashModal(){return(<>
 </>);}
 
 const ALSO_SHIPPED=[
-  {name:"QR Digital Meal Pass",tag:"Ops · Consumer",stat:"20,000+",statL:"meals redeemed",desc:"Meals were checked manually, with no record of who ate what. I designed and shipped QR-based, eligibility-checked redemption that makes every meal traceable, piloted across 3 properties housing 800 IIIT Vadodara students."},
+  {name:"QR Digital Meal Pass",tag:"Ops · Consumer",stat:"20,000+",statL:"meals redeemed",desc:"Meals were checked manually, with no record of who ate what. I designed and shipped QR-based, eligibility-checked redemption that makes every meal traceable, piloted across 3 properties housing 800 IIIT-V students."},
   {name:"KPI Cards across the CRM",tag:"Analytics · Internal",stat:"Daily",statL:"used for decisions",desc:"Conceived KPI Cards across CRM modules, giving founders, city heads, finance and ops at-a-glance KPIs for the first time."},
 ];
 function AlsoShipped(){
@@ -1517,11 +1510,11 @@ function CaseModal({id,onClose}){
 
 // ─── PM THINKING ──────────────────────────────────────────────────────────────
 const ANALYSES=[
-  {id:"fieldassist",company:"FieldAssist",type:"Product Strategy · Live App Prototype",title:"Getting Shops Stocked Right Before the Summer Rush",
-   preview:"A field rep gets about five minutes per shop. I designed an assistant that tells the rep how much each kirana should order before the summer peak. It explains the number in words the shopkeeper trusts, and recalculates as the cart changes.",
-   ctaLabel:"Try the Prototype",tools:["Claude","ChatGPT"],
-   cardImages:["/images/fa-landing.jpg","/images/fa-shop.jpg","/images/fa-schemes.jpg"],cardTint:"linear-gradient(160deg,#F5EBD3,#E6D2A3)",
-   sc:{"--sc":"rgba(72,52,12,.93)","--sm":"rgba(72,52,12,.45)","--sch":"rgba(72,52,12,.97)","--smh":"rgba(72,52,12,.82)"}},
+  {id:"lms",company:"HooLiv",type:"Internal Product · Live Web + Ops App",title:"Taking Leave Off WhatsApp for 283 Employees",
+   preview:"Leave ran on WhatsApp and Excel, with no balances or audit trail. I turned HR policy into product rules with the COO, and pulled a wrongly built leave type from launch rather than ship bad maths. ~100% adoption, ~250 requests a month.",
+   ctaLabel:"See the Quality Bar",tools:["ChatGPT","v0","Replit"],
+   cardImages:["/images/lms-dash.jpg","/images/lms-history.jpg","/images/lms-manage.jpg"],cardTint:"linear-gradient(160deg,#DDEFE7,#B5D9C8)",
+   sc:{"--sc":"rgba(10,46,38,.93)","--sm":"rgba(10,46,38,.45)","--sch":"rgba(10,46,38,.97)","--smh":"rgba(10,46,38,.82)"}},
   {id:"legistify",company:"Legistify",type:"Product Analytics · Live Dashboard",title:"Finding Where a Litigation Product Leaks Value",
    preview:"When hearing outcomes go unrecorded and AI credits run dry mid-month, legal teams quietly stop trusting their tool. My dashboard shows a PM where that's happening, from the whole org down to one person, and what to fix first.",
    ctaLabel:"Explore the Dashboard",tools:["Claude"],
@@ -2104,12 +2097,11 @@ export default function Portfolio(){
       <style>{AN_CSS}</style>
       <Toast msg={toastMsg}/>
       <Nav/>
-      <DesktopBanner/>
       <Hero/>
       <section id="work" className="page-section" style={{padding:"56px 64px"}}>
         <div className="ov">Product Work</div>
         <h2 className="st">Shipped with <em>intent</em></h2>
-        <div className="bento-scroll-wrap" style={{display:"flex",justifyContent:"center"}}><CaseGrid cases={CASES} onClickCase={id=>setActiveCS(id)}/></div>
+        <div className="bento-scroll-wrap" style={{display:"flex",justifyContent:"center"}}><CaseGrid cases={CASES} onClickCase={id=>id==="fieldassist"?setActiveAnalysis({id:"fieldassist"}):setActiveCS(id)}/></div>
       </section>
       <section id="thinking" className="page-section" style={{padding:"56px 64px",background:"var(--cream)"}}>
         <div className="ov">PM Thinking & Analysis</div>
@@ -2130,7 +2122,8 @@ export default function Portfolio(){
       <AboutWithQuote/>
       <Footer showToast={showToast}/>
       {activeCS&&<CaseModal id={activeCS} onClose={()=>setActiveCS(null)}/>}
-      {activeAnalysis&&(activeAnalysis.id==="legistify"?<LegistifyModal onClose={()=>setActiveAnalysis(null)}/>
+      {activeAnalysis&&(activeAnalysis.id==="lms"?<CaseModal id="lms" onClose={()=>setActiveAnalysis(null)}/>
+        :activeAnalysis.id==="legistify"?<LegistifyModal onClose={()=>setActiveAnalysis(null)}/>
         :activeAnalysis.id==="fieldassist"?<FieldAssistModal onClose={()=>setActiveAnalysis(null)}/>
         :<AnalysisModal item={activeAnalysis} onClose={()=>setActiveAnalysis(null)}/>)}
     </div>
