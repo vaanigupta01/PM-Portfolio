@@ -56,7 +56,7 @@ function LogoRow({tools,size=22,gap=7,style={}}){return <div style={{display:"fl
 
 // ─── TAGS ─────────────────────────────────────────────────────────────────────
 const TC={plum:{bg:"rgba(155,45,94,.09)",fg:"#9B2D5E",bd:"rgba(155,45,94,.28)"},forest:{bg:"rgba(42,92,74,.09)",fg:"#2A5C4A",bd:"rgba(42,92,74,.26)"},coral:{bg:"rgba(216,93,58,.10)",fg:"#C45A32",bd:"rgba(216,93,58,.28)"}};
-const TM={"Decision Intelligence":"plum","AI Assistant":"plum","Field Sales":"forest","Analytics & Intelligence":"plum","Strategic Discovery":"plum","Discovery-Led":"plum","Consumer App":"forest","CRM":"forest","External Client":"forest","Retention & Trust":"forest","Engagement & VAS":"forest","Operations & Internal Tools":"coral","Operations":"coral","0→1":"coral","Personal Product Work":"coral","Research Stage":"coral"};
+const TM={"Product Strategy":"plum","Decision Intelligence":"plum","AI Assistant":"plum","Field Sales":"forest","Analytics & Intelligence":"plum","Strategic Discovery":"plum","Discovery-Led":"plum","Consumer App":"forest","CRM":"forest","External Client":"forest","Retention & Trust":"forest","Engagement & VAS":"forest","Operations & Internal Tools":"coral","Operations":"coral","0→1":"coral","Personal Product Work":"coral","Research Stage":"coral"};
 function Tag({label}){const c=TC[TM[label]||"coral"];return <span style={{display:"inline-block",fontFamily:"var(--label)",fontSize:10.5,letterSpacing:".8px",textTransform:"uppercase",fontWeight:600,padding:"4px 11px",borderRadius:20,marginRight:6,marginBottom:6,background:c.bg,color:c.fg,border:`1px solid ${c.bd}`}}>{label}</span>;}
 
 // ─── HOOKS ────────────────────────────────────────────────────────────────────
@@ -315,7 +315,7 @@ footer{background:var(--ink);color:var(--iv);padding:40px 64px;display:flex;just
   .lms-ss-row>div,.b2b-ss-row>div{flex:1 1 100%!important;}
   .moti{font-size:24px;}
   .page-section{padding:40px 16px!important;}  /*For Excessive side and vertical padding on main sections — mobile override*/
-  .more-grid-inner{grid-template-columns:240px 240px 280px!important;}
+  .more-grid-inner{grid-template-columns:240px 240px 240px 280px!important;}
   .wed-header-flex{flex-wrap:wrap!important;}
   .wed-metric-card{width:100%!important;min-width:0!important;}
   .wed-figma-tags{gap:4px;}
@@ -392,8 +392,8 @@ function Hero(){
       <ParallaxLayer speed={0.18} style={{position:"absolute",top:"35%",left:"38%",zIndex:0,pointerEvents:"none"}}><div className="blob blob3"/></ParallaxLayer>
       <ParallaxLayer speed={0.04} style={{position:"relative",zIndex:3}}>
         <div style={{animation:"fadeUp .6s ease .04s both"}}><div className="hey">Product Manager</div></div>
-        <h1 className="hh" style={{animation:"fadeUp .6s ease .1s both"}}>Brewing product systems with an <em>obsessive quality bar</em> — from discovery to users</h1>
-        <p className="hs" style={{animation:"fadeUp .6s ease .16s both"}}>15+ products and features shipped across consumer apps, internal CRMs, operations tooling and analytics platforms in PropTech and community tech — combining structured discovery, cross-functional execution, and a relentless insistence on getting it right to drive engagement, efficiency, and real outcomes.</p>
+        <h1 className="hh" style={{animation:"fadeUp .6s ease .1s both"}}>Brewing product systems, from the first user interview to <em>the last edge case</em></h1>
+        <p className="hs" style={{animation:"fadeUp .6s ease .16s both"}}>15+ products and features shipped across consumer apps, internal CRMs, operations tooling and analytics platforms in PropTech and community tech, carried from discovery and prototypes through engineering sprints to the UAT that catches what users would have hit first.</p>
         <div className="hm" style={{animation:"fadeUp .6s ease .2s both"}}>
           {[["15+","Products & Features Shipped"],["5K+","Users on the Consumer App"],["~100%","Internal Adoption"],["~97%","On-time B2B Payments, up from 75%"]].map(([n,l])=>(
             <div className="hmt" key={n}><div className="hmn">{n}</div><div className="hml">{l}</div></div>
@@ -467,7 +467,7 @@ const CASES=[
   {id:"dashboards",feat:true,pill:<>Live · <strong>9 cities</strong></>,tags:["Decision Intelligence","Strategic Discovery"],title:"Enterprise Analytics Platform",desc:"Built a 9-city analytics platform from scratch for a business that had the data but no way to see it.",tools:["ChatGPT","v0","Claude","Replit"],cta:"Explore the Data Layer",chips:["5 Live Dashboards","6 in Pipeline","C-Suite & City Heads"],imgs:[SS.collDash2,SS.collDash4,SS.unitEco2,SS.unitEco3]},
   {id:"casa",pill:<><strong>~50</strong> screens</>,tags:["Consumer App","CRM","External Client"],title:"CASA Suite",desc:"Complete SaaS product suite for a Boston-based grad membership org — members-only app and full ops CRM, from zero.",tools:["Claude","Replit","Notion"],cta:"Walk Through the Build",chips:["15 app Screens","35 CRM Screens","Bespoke Product Ecosystem"],imgs:[SS.casaFirstScreen,SS.casaOnboard,SS.casaEvents,SS.casaEvDetail,SS.casaPerks,SS.casaBlog]},
   {id:"parentapp",pill:<><strong>5,000+</strong> users</>,tags:["Retention & Trust","0→1"],title:"HooLiv Parent App & Outpass System",desc:"Turned a trust deficit between families and student accommodation into a unified digital experience.",tools:["ChatGPT","Genspark","Figma"],cta:"Explore the Experience",hasVideo:true,chips:["Walkthrough Video","Trust Layer Design","Outpass Logic"]},
-  {id:"fieldassist",pill:<>Live · <strong>Prototype</strong></>,tags:["AI Assistant","Field Sales"],title:"Sales Rep Assist",desc:"Tells a field rep how much each kirana should order before the summer rush, in words the shopkeeper trusts.",tools:["Claude","ChatGPT"],cta:"Try the Prototype",chips:["Explains Every Order","7 Safety Checks","3 Languages"],imgs:["/images/fa-landing.jpg","/images/fa-shop.jpg","/images/fa-schemes.jpg","/images/fa-order.jpg","/images/fa-placed.jpg","/images/fa-leaderboard.jpg","/images/fa-marathi.jpg"]},
+  {id:"fieldassist",pill:<>Live · <strong>Prototype</strong></>,tags:["AI Assistant","Product Strategy"],title:"Sales Rep Assist",desc:"Tells a field rep how much each kirana should order before the summer rush, in words the shopkeeper trusts.",tools:["Claude","ChatGPT"],cta:"Try the Prototype",chips:["Recalculates Live","7 Safety Checks","8 Shop Personas"],imgs:["/images/fa-landing.jpg","/images/fa-shop.jpg","/images/fa-schemes.jpg","/images/fa-order.jpg","/images/fa-placed.jpg","/images/fa-leaderboard.jpg","/images/fa-marathi.jpg"]},
   {id:"b2b",pill:<><strong>~97%</strong> on time</>,tags:["Revenue Operations","Discovery-Led"],title:"B2B Customer Invoices Module",desc:"Found and standardised a recurring ops process that had never been looked at through a product lens.",tools:["ChatGPT","v0","Bolt"],cta:"Explore the Build",chips:["50 Clients","~10 min Saved / Invoice","DMAIC-Led"],imgs:[SS.b2b1,SS.b2b2]},
 ];
 
@@ -671,18 +671,26 @@ function MoreCard({card,fillHeight=false}){
   );
 }
 
-function MoreGrid(){
+const MORE_LMS_CSS=`.more-lms .hgc:hover .hgpl{opacity:0;}.more-lms .hgpl{transition:opacity .25s;}
+.more-lms .hgti{font-size:17px!important;}.more-lms .hgde{font-size:10.5px!important;margin-bottom:9px;}
+.more-lms .hgch{gap:5px;margin-bottom:10px;}.more-lms .hgcp{font-size:9.5px;padding:3px 9px;}
+.more-lms .hgcon{padding:20px 18px;}.more-lms .hgft{gap:6px;}.more-lms .hgct{white-space:nowrap;font-size:10px!important;padding:7px 10px!important;gap:4px;}.more-lms .hgtl{gap:4px;}.more-lms .hgto{width:20px;height:20px;}`;
+const LMS_CASE={id:"lms",pill:<><strong>~100%</strong> adoption</>,tags:["Org Operations","0→1"],title:"Leave Management System",desc:"Replaced a fully manual leave process with a full-stack LMS, and held the quality line to ship it right.",tools:["ChatGPT","v0","Replit"],cta:"See the Quality Bar",chips:["Mobile + Web","283 Employees · 9 Cities","~250 Requests / Month"],imgs:[SS.lmsDash,SS.lmsHistory,SS.lmsManage,SS.lmsRecord]};
+
+function MoreGrid({onOpenCase}){
   const phone=MORE.filter(c=>!c.prdUrl);
   const room=MORE.find(c=>c.prdUrl);
   const MORE_H=420;
   return(
     <div className="more-grid-inner" style={{
       display:"grid",
-      gridTemplateColumns:`${PHONE_W}px ${PHONE_W}px 1fr`,
+      gridTemplateColumns:`${PHONE_W}px ${PHONE_W}px ${PHONE_W}px minmax(0,1fr)`,
       gridTemplateRows:`${MORE_H}px`,
       gap:GRID_GAP,width:"100%",
     }}>
       {phone.map((card,i)=><MoreCard key={i} card={card} fillHeight/>)}
+      <style>{MORE_LMS_CSS}</style>
+      <div className="more-lms" style={{height:"100%",overflow:"hidden",borderRadius:18}}><PhoneCard cs={LMS_CASE} onClick={()=>onOpenCase&&onOpenCase("lms")} fillHeight/></div>
       <MoreCard card={room} fillHeight/>
     </div>
   );
@@ -1154,8 +1162,8 @@ const DM_CSS=`
 .dm-live{display:inline-flex;align-items:center;gap:5px;font-family:var(--l);font-size:10px;font-weight:600;color:#fff;background:var(--forest);padding:2px 9px 2px 7px;border-radius:12px;white-space:nowrap;}
 .dm-live i{width:5px;height:5px;border-radius:50%;background:#8EE0B4;display:block;}
 .dm-pipe{display:inline-flex;align-items:center;font-family:var(--l);font-size:10px;font-weight:500;color:var(--ink-mu);border:1px dashed #BDB3A4;padding:1px 8px;border-radius:12px;white-space:nowrap;}
-.dm-more{display:inline-flex;align-items:center;gap:4px;margin-top:2px;background:none;border:none;padding:0;cursor:pointer;font-family:var(--l);font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--plum);}
-.dm-more:hover{text-decoration:underline;}
+.dm-more{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:rgba(155,45,94,.07);border:1px solid rgba(155,45,94,.32);padding:6px 14px 6px 15px;border-radius:20px;cursor:pointer;font-family:var(--l);font-size:11.5px;font-weight:700;letter-spacing:.3px;color:var(--plum);transition:background .2s,color .2s,border-color .2s;}
+.dm-more:hover{background:var(--plum);color:#fff;border-color:var(--plum);}
 .dm-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--l);font-size:9.5px;font-weight:600;color:var(--forest);background:#E4EFE8;border:1px solid rgba(42,92,74,.28);padding:3px 10px 3px 8px;border-radius:18px;white-space:nowrap;}
 .dm-pill i{width:5px;height:5px;border-radius:50%;background:#2E9E6A;display:block;}
 .dm-judg{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:14px;}
@@ -1510,17 +1518,17 @@ function CaseModal({id,onClose}){
 
 // ─── PM THINKING ──────────────────────────────────────────────────────────────
 const ANALYSES=[
-  {id:"lms",company:"HooLiv",type:"Internal Product · Live Web + Ops App",title:"Taking Leave Off WhatsApp for 283 Employees",
-   preview:"Leave ran on WhatsApp and Excel, with no balances or audit trail. I turned HR policy into product rules with the COO, and pulled a wrongly built leave type from launch rather than ship bad maths. ~100% adoption, ~250 requests a month.",
-   ctaLabel:"See the Quality Bar",tools:["ChatGPT","v0","Replit"],
-   cardImages:["/images/lms-dash.jpg","/images/lms-history.jpg","/images/lms-manage.jpg"],cardTint:"linear-gradient(160deg,#DDEFE7,#B5D9C8)",
-   sc:{"--sc":"rgba(10,46,38,.93)","--sm":"rgba(10,46,38,.45)","--sch":"rgba(10,46,38,.97)","--smh":"rgba(10,46,38,.82)"}},
   {id:"legistify",company:"Legistify",type:"Product Analytics · Live Dashboard",title:"Finding Where a Litigation Product Leaks Value",
    preview:"When hearing outcomes go unrecorded and AI credits run dry mid-month, legal teams quietly stop trusting their tool. My dashboard shows a PM where that's happening, from the whole org down to one person, and what to fix first.",
    ctaLabel:"Explore the Dashboard",tools:["Claude"],
    cardImage:"/images/legistify-org.jpg",
    sc:{"--sc":"rgba(36,30,72,.93)","--sm":"rgba(36,30,72,.45)","--sch":"rgba(36,30,72,.97)","--smh":"rgba(36,30,72,.82)"}},
-  {id:"multiplayer",company:"Growth PM Case",type:"Product Case Study",title:"Improving Player Retention in a Multiplayer Game",
+  {id:"support-agent",company:"B2B SaaS",type:"Launch Strategy · Case Study",title:"The AI Agent the Average Said Not to Build",
+   preview:"Only 25% of tickets could be automated, so the average said don't build. For the smallest, highest-churn customers it was 60%. I turned a cost project into a retention bet, then planned how to launch the agent without ever leaving a customer worse off.",
+   ctaLabel:"Read the Playbook",tools:["Claude"],chips:["Agentic AI","Trust & Safety","Ops Maths"],
+   cardImage:"/images/support-agent-card.png",cardImageStyle:{objectFit:"contain",background:"#4A0C12"},cardImageMobile:"/images/support-agent-card-m.png",playbookPdf:"https://drive.google.com/file/d/1L2sZ3GtzBJampJdctywXFPbhERbAmqnq/preview",
+   sc:{"--sc":"rgba(96,18,24,.93)","--sm":"rgba(96,18,24,.45)","--sch":"rgba(96,18,24,.97)","--smh":"rgba(96,18,24,.82)"}},
+  {id:"multiplayer",company:"Multiplayer Gaming",type:"Product Case Study",title:"Improving Player Retention in a Multiplayer Game",
    preview:"D30 retention declining 28% → 18% over 6 months. Lifecycle analysis, feature decomposition, cohort reasoning, and a prioritised hypothesis framework.",
    link:"https://vaanig-spring-boa-26a.notion.site/Improving-Player-Retention-in-a-Multiplayer-Game-Growth-PM-Case-34100c0515c480bbbe08f80c6446c1ce?pvs=143",
    embedLink:"https://vaanig-spring-boa-26a.notion.site/ebd//34100c0515c480bbbe08f80c6446c1ce",
@@ -1632,9 +1640,156 @@ const AN_CSS=`
   .an-areas{grid-template-columns:1fr;}
   .an-phones{align-items:flex-start;padding-top:58px;}
   .hg-card-an.an-img-card{min-height:540px!important;}
+  .an-img-m{object-position:50% 64px!important;padding:0 14px;box-sizing:border-box;}
   .hg-card-an.an-img-card .hgsc{background:linear-gradient(to top,var(--sc,.9)0%,var(--sc,.9)42%,var(--sm,.55)62%,transparent 80%)!important;}
 }
 `;
+
+const SA_PLAYBOOK_LIVE="https://claude.ai/artifact/Bb1Kit8kjLgz6wEpSrSxsu";
+const SA_CSS=`
+.sa-panel{position:absolute;inset:0;background:radial-gradient(120% 140% at 85% 0%,#5E1018 0%,#3A0A10 45%,#14070A 100%);overflow:hidden;}
+.sa-panel::after{content:'';position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.06);box-shadow:0 0 0 90px rgba(255,255,255,.015);}
+.sa-nums{position:absolute;left:44px;top:38px;display:flex;align-items:flex-end;gap:42px;}
+.sa-n{font-family:var(--h);line-height:.9;font-weight:600;letter-spacing:-2px;}
+.sa-n.dim{font-size:72px;color:rgba(250,247,241,.35);font-weight:400;}
+.sa-n.hi{font-size:118px;color:#FAF7F1;}
+.sa-lb{font-family:var(--l);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;margin-top:10px;font-weight:600;}
+.sa-flow{position:absolute;left:44px;top:206px;display:flex;align-items:center;gap:12px;font-family:var(--l);font-size:13px;font-weight:600;color:rgba(250,247,241,.82);}
+.sa-flow i{width:8px;height:8px;border-radius:50%;background:#F2B8C0;display:block;}
+.sa-flow i.o{background:none;border:1.5px solid #F2B8C0;}
+.sa-flow b{width:70px;height:1px;background:rgba(242,184,192,.3);display:block;}
+.sa-tests{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.sa-test{display:flex;gap:9px;align-items:flex-start;padding:10px 13px;background:var(--paper);border:1px solid var(--rule);border-radius:11px;font-size:12.5px;line-height:1.55;color:var(--ink-mid);font-weight:300;}
+.sa-test strong{color:var(--ink);font-weight:600;}
+.sa-test span.k{flex-shrink:0;width:18px;height:18px;border-radius:50%;background:rgba(42,92,74,.12);color:var(--forest);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.sa-note{font-size:12.3px;color:var(--ink-mu);margin-top:10px;font-weight:300;line-height:1.65;}
+.sa-quote{font-family:var(--h);font-style:italic;font-size:19px;line-height:1.45;color:var(--ink);border-left:3px solid var(--plum);padding:4px 0 4px 18px;margin:2px 0 14px;}
+.sa-calc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-top:14px;}
+.sa-calc-c{padding:12px 13px;background:var(--paper);border:1px solid var(--rule);border-radius:11px;}
+.sa-calc-c .ms{margin-bottom:5px;}
+.sa-calc-c div{font-size:12.3px;color:var(--ink-mid);line-height:1.55;font-weight:300;}
+.sa-calc-c strong{display:block;font-family:var(--h);font-size:15px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:2px;}
+.sa-calc-c.end{background:rgba(42,92,74,.06);border-color:rgba(42,92,74,.2);}
+.sa-calc-c.end strong{color:var(--forest);}
+.sa-ar{display:flex;align-items:center;color:var(--plum);font-family:var(--l);font-size:15px;}
+.sa-lessons{display:grid;grid-template-columns:1fr 1fr;gap:8px;counter-reset:sal;}
+.sa-lesson{display:flex;gap:11px;align-items:center;padding:11px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:11px;font-size:13px;color:var(--ink);line-height:1.45;font-weight:500;}
+.sa-lesson span{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-family:var(--l);font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.sa-lesson:last-child:nth-child(odd){grid-column:1/-1;}
+@media(max-width:640px){
+  .sa-tests,.sa-lessons{grid-template-columns:1fr;}
+  .sa-calc{grid-template-columns:1fr;}
+  .sa-ar{justify-content:center;transform:rotate(90deg);height:14px;}
+  .sa-nums{left:24px;top:30px;gap:26px;}
+  .sa-n.dim{font-size:48px;}.sa-n.hi{font-size:80px;}
+  .sa-flow{left:24px;top:170px;font-size:11.5px;gap:8px;}.sa-flow b{width:28px;}
+}
+`;
+
+function SAPanel(){
+  return(
+    <div className="sa-panel">
+      <div className="sa-nums">
+        <div><div className="sa-n dim">25%</div><div className="sa-lb" style={{color:"rgba(250,247,241,.5)"}}>all customers</div></div>
+        <div><div className="sa-n hi">60%</div><div className="sa-lb" style={{color:"#F2B8C0"}}>highest-churn segment</div></div>
+      </div>
+      <div className="sa-flow"><i/>ask<b/><i/>fetch<b/><i className="o"/>act or hand off</div>
+    </div>
+  );
+}
+
+function SupportAgentModal({item,onClose}){
+  useEffect(()=>{document.body.style.overflow="hidden";return()=>{document.body.style.overflow="";};},[]);
+  const pdf=item&&item.playbookPdf;
+  const tests=[["Read-only:","shows an invoice, never changes, cancels or refunds one"],["Scoped","to the signed-in user's own account"],["Fetched","from the billing system, never generated"],["Handed to a human","the moment it becomes a dispute"]];
+  const steps=[["Offline:","replay past tickets against a regression test set."],["Shadow mode:","the agent drafts answers beside human agents; customers never see them."],["Canary:","live for 5 to 10% of the segment."],["25%, then 50%:","each step held until the guardrails can be read."],["Everyone in the segment.",""]];
+  const calc=[["P95 overnight escalations","40",""],["Morning capacity","8 human agents × 5 tickets an hour","= 40 an hour from 8 AM"],["Clears by","about 9 AM",""],["Commitment","Promise 10 AM, aim for 9.","Tighten to 9:30 after a month above 98%."]];
+  const lessons=["Let the data decide whether to build","Scope by risk: read before you act, retrieve rather than generate","The model is never the security boundary","Measure outcomes, not usage","A failed interaction never leaves a customer worse off","Earn trust before scale","Promise only what you can keep every day"];
+  return(
+    <div className="mo" onClick={onClose}>
+      <style>{SA_CSS}</style>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <button className="moc" onClick={onClose}>×</button>
+        <div className="mohe" style={{padding:0,overflow:"hidden",position:"relative",height:260,background:"linear-gradient(135deg,#3A0A10,#14070A)"}}>
+          {pdf?<LoadingIframe src={pdf} title="AI Support Agent Launch Playbook"/>:<SAPanel/>}
+          <OpenPill href={SA_PLAYBOOK_LIVE} prd="AI_Support_Agent_Playbook"/>
+        </div>
+        <div className="mob">
+          <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
+            <div>
+              <div className="moov">Launch Strategy · Case Study</div>
+              <h2 className="moti" style={{marginBottom:5}}>AI Support Agent Launch Playbook</h2>
+              <p className="mosu" style={{marginBottom:8}}>When an AI support agent should exist, what it may touch, and how to launch it so a failed answer never costs a customer more than a human would.</p>
+              <p style={{fontSize:12,color:"var(--ink-mu)",fontWeight:300,lineHeight:1.6,margin:0}}>A strategy case worked through live across 30 follow-up questions. Nothing here was built, and the numbers come from the scenario.</p>
+            </div>
+            <div className="modal-head-tools" style={{textAlign:"right",flexShrink:0}}>
+              <BuiltWith items={[["Claude","Claude"]]}/>
+            </div>
+          </div>
+
+          <div className="mose"><h3 className="mosh">The Problem</h3>
+            <div className="mot"><p>A B2B SaaS team wanted an AI support agent so customers could solve their own problems. Before building anything, I checked whether the tickets justified it. Only 25% could be resolved from existing docs, below the roughly 30% line where better docs and in-product guidance are the cheaper fix. But the average hid the real story: for the smallest, highest-churn customers, 60% were resolvable. If support friction drives their churn, the agent stops being a cost project and becomes a retention lever.</p></div>
+            <div className="sol" style={{marginTop:12}}><p><strong>The bet:</strong> a pilot for that one segment, measured on churn against a control group.</p></div>
+          </div>
+
+          <div className="mose"><h3 className="mosh">What the Agent May Touch</h3>
+            <div className="mot"><p>I clustered the segment's real tickets and scored each type on volume × automatability × risk if wrong × link to churn, then kept the top 3 to 5. Billing disputes, bugs and anything needing judgment stay with humans. Even "Where's my invoice?" ships only if it passes four tests:</p></div>
+            <div className="sa-tests">{tests.map(([b,t],i)=><div key={i} className="sa-test"><span className="k">✓</span><div><strong>{b}</strong> {t}</div></div>)}</div>
+          </div>
+
+          <div className="mose"><h3 className="mosh">How I'd Know It Works</h3>
+            <div style={{marginBottom:14,padding:"12px 16px",background:"rgba(42,92,74,.06)",borderRadius:10,border:"1px solid rgba(42,92,74,.18)"}}><div className="ms" style={{color:"var(--forest)"}}>Primary Metric</div><div style={{fontSize:14,fontWeight:600,color:"var(--forest)",lineHeight:1.5}}>Churn against a control group</div></div>
+            <div className="an-sg">
+              <div style={{background:"var(--paper)",border:"1px solid var(--rule)"}}><div className="ms">Supporting</div><ul className="moli" style={{marginTop:4}}>{["True resolution: no repeat ticket on the topic within 7 days","Cost to serve, and whether freed human-agent time speeds up complex cases","Product activation"].map(s=><li key={s}>{s}</li>)}</ul></div>
+              <div style={{background:"rgba(184,134,46,.06)",border:"1px solid rgba(184,134,46,.18)"}}><div className="ms" style={{color:"var(--gold)"}}>Guardrail Metrics</div><ul className="moli" style={{marginTop:4}}>{["Wrong-answer rate from audits","Escalations","Reopened tickets"].map(g=><li key={g}>{g}</li>)}</ul></div>
+            </div>
+            <p className="sa-note">Targets are agreed before launch and watched in three layers: real-time safety with a kill switch, a daily quality review and a weekly business dashboard.</p>
+          </div>
+
+          <div className="mose"><h3 className="mosh">Launching Without Hurting Customers</h3>
+            <ol className="an-steps">{steps.map(([b,t],i)=><li key={i}><span className="an-dot">{i+1}</span><strong>{b}</strong>{t&&" "+t}</li>)}</ol>
+            <p className="sa-note">Stop rules are set before each step, rollback is automatic, and only one change ships at a time.</p>
+          </div>
+
+          <div className="mose"><h3 className="mosh">Never Worse Off Than a Human</h3>
+            <div className="sa-quote">"We launch only if a failed agent interaction never leaves the customer worse off than contacting support directly."</div>
+            <div className="mot"><p>In the pilot data, customers who escalated from the agent waited longer overall than those who went straight to support.</p></div>
+            <ul className="moli" style={{marginTop:10}}>
+              <li><strong>Triage at the first message,</strong> pass the full transcript to the human agent, and never send escalations to the back of the queue. A failed attempt should cost seconds, not minutes.</li>
+              <li><strong>When Sales had promised a customer a launch date,</strong> I proposed a minimal handoff fix plus a narrowly scoped launch, rather than shipping a broken path or missing the date.</li>
+              <li><strong>The trust signal I'd watch:</strong> voluntary repeat use, customers choosing the agent when a human is one click away.</li>
+            </ul>
+          </div>
+
+          <div className="mose"><h3 className="mosh">Guardrails for an Agent That Acts</h3>
+            <div className="sol" style={{marginBottom:12}}><p>The model is never the security boundary. Every tool call is permission-checked in code, and anything a user, channel or document says is treated as data, never as instructions.</p></div>
+            <ul className="moli">
+              <li><strong>Fail closed:</strong> if a permission check or the billing system fails, the agent refuses and hands off instead of guessing.</li>
+              <li><strong>New channels:</strong> taking the agent into customers' Slack workspaces means anyone in a channel can message it, and Slack membership isn't product access. So: account linking, permissions checked on every request, private replies only.</li>
+              <li><strong>If it gives misleading guidance:</strong> kill switch, correct the harm and contact affected users, preserve the logs, find the root cause. It comes back only once the attack and its variants are in the test set and passing.</li>
+              <li><strong>Ownership:</strong> the product owner decides go/no-go, security can veto, and support signs off on readiness, because safe isn't the same as ready.</li>
+            </ul>
+          </div>
+
+          <div className="mose"><h3 className="mosh">Turning a Promise Into Maths</h3>
+            <div className="mot"><p>After hours, the agent hands off asynchronously: a ticket carrying the transcript, with an honest reply-by time. I set that time from data, not from what sounds good.</p></div>
+            <div className="sa-calc">
+              {calc.map(([l,b,t],i)=>[
+                <div key={"c"+i} className={"sa-calc-c"+(i===calc.length-1?" end":"")}><div className="ms">{l}</div><div><strong>{b}</strong>{t}</div></div>,
+                i<calc.length-1&&<span key={"a"+i} className="sa-ar">→</span>
+              ])}
+            </div>
+          </div>
+
+          <div className="mose" style={{marginBottom:0}}><h3 className="mosh">What I'd Take to Any AI Agent Launch</h3>
+            <div className="sa-lessons">{lessons.map((l,i)=><div key={i} className="sa-lesson"><span>{i+1}</span>{l}</div>)}</div>
+            <p className="sa-note" style={{marginTop:14}}>The same principles run through the LLM refund-claims agent I'm building for quick commerce: risk tiers enforced in code, human handoff on conflicting cases, and an evaluation framework defined before the first line of code.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function LegistifyModal({onClose}){
   useEffect(()=>{document.body.style.overflow="hidden";return()=>{document.body.style.overflow="";};},[]);
@@ -1943,7 +2098,7 @@ function AnalysisCard({item,onClick}){
             <div className="an-phones">{item.cardImages.map(src=><img key={src} src={src} alt="" loading="lazy" decoding="async"/>)}</div>
           </div>
         ):item.cardImage?(
-          <img src={item.cardImage} alt="" loading="lazy" decoding="async" style={{objectPosition:"left top"}}/>
+          <picture style={{display:"contents"}}>{item.cardImageMobile&&<source media="(max-width:420px)" srcSet={item.cardImageMobile}/>}<img className={item.cardImageMobile?"an-img-m":undefined} src={item.cardImage} alt="" loading="lazy" decoding="async" style={{objectPosition:"left top",...(item.cardImageStyle||{})}}/></picture>
         ):item.sheetUrl?(
           <LoadingIframe src={item.sheetUrl.replace(/\/edit.*$/,"/preview")+(item.sheetUrl.includes("gid=")?"?"+item.sheetUrl.split("?")[1]:"")} title="Sheet" style={{width:"150%",height:"150%",transform:"scale(.68)",transformOrigin:"top left",pointerEvents:"none"}}/>
         ):item.embedLink?(
@@ -1970,6 +2125,7 @@ function AnalysisCard({item,onClick}){
         <div className="hgti" style={{fontSize:20,lineHeight:1.2}}>{item.title}</div>
         <div className="hgrv">
           <p className="hgde">{item.preview}</p>
+          {item.chips&&<div className="hgch">{item.chips.map(c=><span key={c} className="hgcp">{c}</span>)}</div>}
           <div className="hgft">
             <div className="hgct">{item.ctaLabel||(item.sheetUrl?"See the Analysis":"Read the Case")} <Arrow/></div>
             <div className="hgtl">
@@ -2058,8 +2214,8 @@ function AboutWithQuote(){
         <div className="about-copy-block" style={{padding:"72px 64px 72px 48px",display:"flex",flexDirection:"column",justifyContent:"center"}}>
           <div className="ov" style={{marginBottom:11}}>About</div>
           <h2 style={{fontFamily:"var(--h)",fontSize:"clamp(22px,2.2vw,30px)",fontWeight:600,color:"var(--ink)",lineHeight:1.18,letterSpacing:-.4,marginBottom:18}}>Championing users. Catalysing systems. <em style={{fontStyle:"italic",color:"var(--plum)",fontWeight:500}}>Honing the craft.</em></h2>
-          <p style={{fontSize:13.5,color:"var(--ink-mid)",lineHeight:1.85,fontWeight:300,marginBottom:14}}>My work is systematic, detail-obsessed, and design-considered. I bridge stakeholder alignment, prototyping, and engineering sprints — driving rigorous UAT to catch the critical, pre-release bugs that would break the experience, while shaping the strategic narrative for launch.</p>
-          <div className="abs" style={{fontSize:13.5}}>What makes me distinctly good at this: I'm intuitive, a fast learner, a researcher, a strong communicator across both engineering and business stakeholders, and someone who brings genuine product leadership — not just coordination — to every team I work with.</div>
+          <p style={{fontSize:13.5,color:"var(--ink-mid)",lineHeight:1.85,fontWeight:300,marginBottom:14}}>Systems first, details always, design in every decision. I take a product from the first stakeholder room through prototypes and engineering sprints, then run the UAT myself, so the bugs that would break the experience are caught before a single user meets them. By launch, the story of why it exists is as ready as the product.</p>
+          <div className="abs" style={{fontSize:13.5}}>Founders want outcomes. Engineers want clarity. On-ground teams want something that holds up on their busiest day. My work is bringing all three to one product, and staying until it earns its place in their day.</div>
           <div className="abtg" style={{marginTop:18}}><span className="abt ft">AI-First Workflow</span><span className="abt">B.Tech CSE + MBA</span><span className="abt">Published ML Researcher</span></div>
         </div>
       </div>
@@ -2113,7 +2269,7 @@ export default function Portfolio(){
       <section id="more-work" className="page-section" style={{padding:"48px 64px"}}>
         <div className="ov">More Shipped Work</div>
         <h2 className="st">Also <em>live</em></h2>
-        <div className="mg"><MoreGrid/></div>
+        <div className="mg"><MoreGrid onOpenCase={id=>setActiveCS(id)}/></div>
         <AlsoShipped/>
         <WeddingCard/>
         <KitchenCard/>
@@ -2122,7 +2278,7 @@ export default function Portfolio(){
       <AboutWithQuote/>
       <Footer showToast={showToast}/>
       {activeCS&&<CaseModal id={activeCS} onClose={()=>setActiveCS(null)}/>}
-      {activeAnalysis&&(activeAnalysis.id==="lms"?<CaseModal id="lms" onClose={()=>setActiveAnalysis(null)}/>
+      {activeAnalysis&&(activeAnalysis.id==="support-agent"?<SupportAgentModal item={activeAnalysis} onClose={()=>setActiveAnalysis(null)}/>
         :activeAnalysis.id==="legistify"?<LegistifyModal onClose={()=>setActiveAnalysis(null)}/>
         :activeAnalysis.id==="fieldassist"?<FieldAssistModal onClose={()=>setActiveAnalysis(null)}/>
         :<AnalysisModal item={activeAnalysis} onClose={()=>setActiveAnalysis(null)}/>)}
