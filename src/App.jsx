@@ -424,7 +424,7 @@ function NotionEmbed({url,title,embedUrl=null,height=460}){
         <LogoSVG tool="Notion" size={36}/>
         <div>
           <div style={{fontFamily:"var(--h)",fontSize:14.5,fontWeight:600,color:"var(--ink)",marginBottom:4}}>{title}</div>
-          <span style={{fontSize:12,color:"var(--plum)",fontFamily:"var(--l)",fontWeight:600}}>Open full document in Notion ↗</span>
+          <span style={{fontSize:12,color:"var(--plum)",fontFamily:"var(--l)",fontWeight:600}}>Open full document in Notion ↗︎</span>
         </div>
       </a>
     );
@@ -438,20 +438,20 @@ function NotionEmbed({url,title,embedUrl=null,height=460}){
         </div>
       )}
       <div className="eml"><LogoSVG tool="Notion" size={16}/>{title}</div>
-      <a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗</a>
+      <a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗︎</a>
       <LazyIframe src={embedUrl} className="emf" style={{height}} title={title} loading="lazy" onLoad={()=>setLoaded(true)}/>
     </div>
   );
 }
 function SheetEmbed({url,label="Sheet",height=280}){
   const eu=url.replace(/\/edit.*$/,"/preview")+(url.includes("gid=")?"?"+url.split("?")[1]:"");
-  return(<div className="emw"><div className="eml"><LogoSVG tool="GoogleSheets" size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗</a><LazyIframe src={eu} className="emf" style={{height}} title={label} loading="lazy"/></div>);
+  return(<div className="emw"><div className="eml"><LogoSVG tool="GoogleSheets" size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗︎</a><LazyIframe src={eu} className="emf" style={{height}} title={label} loading="lazy"/></div>);
 }
 function SlidesEmbed({url,label="Deck",height=280}){
-  return(<div className="emw"><div className="eml"><LogoSVG tool="GoogleSlides" size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗</a><LazyIframe src={url.replace(/\/edit.*$/,"/embed")+"?rm=minimal"} className="emf" style={{height}} title={label} loading="lazy"/></div>);
+  return(<div className="emw"><div className="eml"><LogoSVG tool="GoogleSlides" size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗︎</a><LazyIframe src={url.replace(/\/edit.*$/,"/embed")+"?rm=minimal"} className="emf" style={{height}} title={label} loading="lazy"/></div>);
 }
 function ProtoEmbed({url,label="Prototype",height=300,tool="v0"}){
-  return(<div className="emw"><div className="eml"><LogoSVG tool={tool} size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗</a><LazyIframe src={url} className="emf" style={{height}} title={label} loading="lazy"/><div style={{position:"absolute",bottom:10,right:10,background:"rgba(34,29,25,.72)",color:"white",fontSize:10,fontFamily:"var(--l)",padding:"4px 10px",borderRadius:14,pointerEvents:"none",zIndex:3}}>scroll inside ↕</div></div>);
+  return(<div className="emw"><div className="eml"><LogoSVG tool={tool} size={16}/>{label}</div><a href={url} target="_blank" rel="noreferrer" className="emo">Open ↗︎</a><LazyIframe src={url} className="emf" style={{height}} title={label} loading="lazy"/><div style={{position:"absolute",bottom:10,right:10,background:"rgba(34,29,25,.72)",color:"white",fontSize:10,fontFamily:"var(--l)",padding:"4px 10px",borderRadius:14,pointerEvents:"none",zIndex:3}}>scroll inside ↕</div></div>);
 }
 
 // ─── CASE CARDS ───────────────────────────────────────────────────────────────
@@ -466,7 +466,7 @@ const SC={
 const CASES=[
   {id:"dashboards",feat:true,pill:<>Live · <strong>9 cities</strong></>,tags:["Decision Intelligence","Strategic Discovery"],title:"Enterprise Analytics Platform",desc:"Built a 9-city analytics platform from scratch for a business that had the data but no way to see it.",tools:["ChatGPT","v0","Claude","Replit"],cta:"Explore the Data Layer",chips:["5 Live Dashboards","6 in Pipeline","C-Suite & City Heads"],imgs:[SS.collDash2,SS.collDash4,SS.unitEco2,SS.unitEco3]},
   {id:"casa",pill:<><strong>~50</strong> screens</>,tags:["Consumer App","CRM","External Client"],title:"CASA Suite",desc:"Complete SaaS product suite for a Boston-based grad membership org — members-only app and full ops CRM, from zero.",tools:["Claude","Replit","Notion"],cta:"Walk Through the Build",chips:["15 app Screens","35 CRM Screens","Bespoke Product Ecosystem"],imgs:[SS.casaFirstScreen,SS.casaOnboard,SS.casaEvents,SS.casaEvDetail,SS.casaPerks,SS.casaBlog]},
-  {id:"parentapp",pill:<><strong>5,000+</strong> users</>,tags:["Retention & Trust","0→1"],title:"HooLiv Parent App & Outpass System",desc:"Turned a trust deficit between families and student accommodation into a unified digital experience.",tools:["ChatGPT","Genspark","Figma"],cta:"Explore the Experience",hasVideo:true,chips:["Walkthrough Video","Trust Layer Design","Outpass Logic"]},
+  {id:"parentapp",pill:<><strong>5,000+</strong> users</>,tags:["Retention & Trust","0→1"],title:"HooLiv Parent App & Outpass System",desc:"Every outpass now reaches a parent for approval, with dues and notices live in the same app.",tools:["ChatGPT","Genspark","Figma"],cta:"Explore the Experience",hasVideo:true,chips:["Walkthrough Video","Trust Layer Design","Outpass Logic"]},
   {id:"fieldassist",pill:<>Live · <strong>Prototype</strong></>,tags:["AI Assistant","Product Strategy"],title:"Sales Rep Assist",desc:"Tells a field rep how much each kirana should order before the summer rush, in words the shopkeeper trusts.",tools:["Claude","ChatGPT"],cta:"Try the Prototype",chips:["Recalculates Live","7 Safety Checks","8 Shop Personas"],imgs:["/images/fa-landing.jpg","/images/fa-shop.jpg","/images/fa-schemes.jpg","/images/fa-order.jpg","/images/fa-placed.jpg","/images/fa-leaderboard.jpg","/images/fa-marathi.jpg"]},
   {id:"b2b",pill:<><strong>~97%</strong> on time</>,tags:["Revenue Operations","Discovery-Led"],title:"B2B Customer Invoices Module",desc:"Found and standardised a recurring ops process that had never been looked at through a product lens.",tools:["ChatGPT","v0","Bolt"],cta:"Explore the Build",chips:["50 Clients","~10 min Saved / Invoice","DMAIC-Led"],imgs:[SS.b2b1,SS.b2b2]},
 ];
@@ -1197,6 +1197,22 @@ const DM_CSS=`
 const DM_LIVE=["Collections","Occupancy","Unit Economics"];
 const DM_PIPE=["Expenses","Property Leads","Tenant Leads","Support Tickets","Services","Revenue"];
 
+const IB_CSS=`
+.ib{margin:-4px 0 28px;padding:18px 20px 20px;border-radius:14px;background:linear-gradient(135deg,#2A1420,#3B1A2C);color:#FAF7F1;}
+.ib-ey{font-family:var(--l);font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#F2B8C0;margin-bottom:12px;}
+.ib-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ib-tile{padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);}
+.ib-big{font-family:var(--h);font-size:26px;font-weight:600;line-height:1.05;color:#FFD98E;margin-bottom:5px;}
+.ib-sm{font-size:12px;line-height:1.5;color:rgba(250,247,241,.78);font-weight:300;}
+.ib-rows{display:flex;flex-direction:column;gap:8px;}
+.ib-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:12.8px;line-height:1.55;color:rgba(250,247,241,.82);font-weight:300;}
+.ib-row b{font-family:var(--h);font-size:14.5px;font-weight:600;color:#FFD98E;}
+.ib-row em{font-style:normal;color:#F2B8C0;margin:0 4px;}
+@media(max-width:640px){.ib-tiles{grid-template-columns:1fr;}.ib-row{grid-template-columns:1fr;gap:3px;}}
+`;
+function ImpactTiles({label,tiles}){return(<div className="ib"><style>{IB_CSS}</style><div className="ib-ey">{label}</div><div className="ib-tiles">{tiles.map(([b,t])=><div key={b} className="ib-tile"><div className="ib-big">{b}</div><div className="ib-sm">{t}</div></div>)}</div></div>);}
+function ImpactRows({label,rows}){return(<div className="ib"><style>{IB_CSS}</style><div className="ib-ey">{label}</div><div className="ib-rows">{rows.map(([w,a,b])=><div key={w+a} className="ib-row"><b>{w}</b><span>{a}<em>→</em>{b}</span></div>)}</div></div>);}
+
 function DMMore({children}){
   const[o,setO]=useState(false);
   return(<>{o&&children}<button type="button" className="dm-more" onClick={()=>setO(v=>!v)}>{o?"Show less ↑":"Read more ↓"}</button></>);
@@ -1210,7 +1226,7 @@ function DashModal(){return(<>
       <LoadingIframe src="https://v0-occupancy-heatmap-dashboard.vercel.app/" title="Occupancy Heatmap Dashboard"/>
     </div>
     <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="v0" size={16}/>Occupancy Heat Map Dashboard</div>
-    <a href="https://v0-occupancy-heatmap-dashboard.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+    <a href="https://v0-occupancy-heatmap-dashboard.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
   </div>
   <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1228,6 +1244,12 @@ function DashModal(){return(<>
         <LogoRow tools={["ChatGPT","v0","Claude","Replit","Excel"]} size={24}/>
       </div>
     </div>
+    <ImpactRows label="Decisions it drove" rows={[
+      ["Sikar","Low rent and low occupancy flagged as a structural issue","business and ops restructured, and within months the properties moved toward the neutral zone"],
+      ["Noida","Data showed a couple of properties, with strong B2C demand and an institute partnership already in place, could carry more beds","beds added, lifting revenue"],
+      ["Pune","Properties flagged as priced below their potential","pricing reviewed at city level"],
+      ["Pune, Jammu","Beds vacant 60+ days flagged","acted on by city teams"],
+    ]}/>
     <div className="mose"><h3 className="mosh">The Problem</h3><div className="mot"><p>HooLiv operates across thousands of tenants, B2B partners and multi-layered financial flows spanning 9 cities and 50 properties, but leadership was navigating all of it without a single analytics layer.</p><DMMore><p>The CRM held the data, but the previous collections MIS within it went largely unused. Actionable insights were completely missing. Occupancy was being checked at an individual city or property level, manually. Unit economics had never been pulled together in one place.</p><p>Founders and region and city heads were making pricing, capacity and collections calls without structured evidence. The data existed. Visibility and synthesis didn't. It was an ambiguous, organisation-wide problem, and I took it on independently, with no brief to work from.</p></DMMore></div></div>
     <div className="mose"><h3 className="mosh">My Discovery Process</h3><div className="mot"><p>My first decision was not to build a generic, one-size-fits-all MIS. A founder weighing expansion and a city head chasing vacant beds need different answers from the same data. So I ran discovery across every management layer: the founding team (CEO, CDAIO, CSO, COO), region and city heads, wardens, and the operations and finance teams, starting from the decisions each role needed to make and working back to the data that would support them.</p><DMMore><p>I translated those diverse decision-making needs into a unified analytics product architecture: role-specific dashboards under one analytics layer. For each one, I personally defined every metric, calculation, data source, visualisation, filter and drill-down in dense, structured requirements tables.</p><p>I then led stakeholder review sessions for every dashboard, presenting the full interactive prototype, walking each stakeholder through every chart and filter, fielding queries, capturing feedback, and aligning on what success looked like before engineering wrote a single line of code. These weren't just sign-offs. They were where assumption mismatches surfaced, operational concepts got refined, and the real decision-making logic got embedded into what I was building.</p></DMMore></div></div>
     <div className="mose">
@@ -1348,7 +1370,7 @@ function CASAModal(){return(<>
   <div className="mohe" style={{padding:0,overflow:"hidden",position:"relative",height:260,background:"linear-gradient(135deg,#071814,#0A2420)"}}>
     <LoadingIframe src="https://vaanig-spring-boa-26a.notion.site/ebd//32000c0515c4800f869ed93766eed8e9" title="CASA PRD"/>
     <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="Notion" size={16}/>CASA Community App — PRD</div>
-        <a href="https://vaanig-spring-boa-26a.notion.site/CASA-Community-App-Product-Requirements-Document-32000c0515c4800f869ed93766eed8e9" target="_blank" rel="noreferrer" data-prd-name="CASA_Community_App_PRD" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+        <a href="https://vaanig-spring-boa-26a.notion.site/CASA-Community-App-Product-Requirements-Document-32000c0515c4800f869ed93766eed8e9" target="_blank" rel="noreferrer" data-prd-name="CASA_Community_App_PRD" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
   </div>
   <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1382,7 +1404,7 @@ function ParentModal(){
     <div className="mohe" style={{padding:0,overflow:"hidden",position:"relative",height:260,background:"linear-gradient(135deg,#080820,#101038)"}}>
       <LoadingIframe src="https://vaanig-spring-boa-26a.notion.site/ebd//2cd00c0515c4805fbdf1ef7fbc592c98" title="Parent App PRD"/>
       <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="Notion" size={16}/>Parent Access Module — Specs</div>
-      <a href="https://vaanig-spring-boa-26a.notion.site/Parent-Access-Module-UX-Led-Product-Specification-2cd00c0515c4805fbdf1ef7fbc592c98" target="_blank" rel="noreferrer" data-prd-name="Parent_Access_Module_PRD" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+      <a href="https://vaanig-spring-boa-26a.notion.site/Parent-Access-Module-UX-Led-Product-Specification-2cd00c0515c4805fbdf1ef7fbc592c98" target="_blank" rel="noreferrer" data-prd-name="Parent_Access_Module_PRD" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
     </div>
     <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1396,6 +1418,11 @@ function ParentModal(){
         <LogoRow tools={["ChatGPT","Genspark","Notion","Figma"]} size={24}/>
       </div>
     </div>
+    <ImpactTiles label="Before → After" tiles={[
+      ["88%","of outpasses approved in the app last month"],
+      ["0 → 100%","of outpass requests now go to a parent"],
+      ["Memory → App","outpass records, replacing guard recall and paper registers"],
+    ]}/>
       <div className="mose"><h3 className="mosh">The Problem</h3><div className="mot"><p>HooLiv houses 5,000+ students across India. Their parents had no digital touchpoint with the accommodation their child was living in — no visibility into payments, no way to receive or act on notices, no connection to the services available. And when a student needed to leave the property for a late outing, a home visit, or an emergency, the approval process was entirely manual — creating accountability gaps and leaving parents with no real peace of mind.</p><p>The problem wasn't just operational or UX friction. It was a trust deficit at scale.</p></div></div>
       <div className="mose"><h3 className="mosh">What I Built</h3>
         <ul className="moli"><li><strong>Outpass Mechanism</strong> — tenants initiate requests; parents approve or reject digitally across outpass types: late outing, home visit, emergency, general. For situations where a parent is unreachable, the warden can coordinate by call and upload a handwritten approval photo as an operational exception path.</li><li><strong>Payment & Dues Tracking</strong> — parents view invoices, balances, and payment history in real time.</li><li><strong>Property Notices</strong> — management pushes hostel, city, or pan-India level updates directly to parents.</li><li><strong>VAS Discovery</strong> — parents can see and explore the services available to their child.</li></ul>
@@ -1417,7 +1444,7 @@ function LMSModal(){return(<>
       <LoadingIframe src="https://v0-leave-management-prototype-sand.vercel.app/" title="LMS Prototype"/>
     </div>
     <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="v0" size={16}/>LMS Prototype</div>
-    <a href="https://v0-leave-management-prototype-sand.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+    <a href="https://v0-leave-management-prototype-sand.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
   </div>
   <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1437,7 +1464,7 @@ function LMSModal(){return(<>
         <div className="eml"><LogoSVG tool="Notion" size={16}/>Leave Management System — PRD</div>
         <LoadingIframe src="https://vaanig-spring-boa-26a.notion.site/ebd//30b00c0515c480b8b5fefe82d73f739d" title="Leave Management System — PRD" style={{height:"calc(100% + 60px)",marginTop:"-1px"}}/>
       </div>
-      <a href="https://vaanig-spring-boa-26a.notion.site/Leave-Management-System-PRD-30b00c0515c480b8b5fefe82d73f739d" target="_blank" rel="noreferrer" data-prd-name="LMS_PRD" style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:8,fontSize:11.5,color:"var(--plum)",fontFamily:"var(--l)",textDecoration:"none",fontWeight:600}}>Open full PRD in Notion ↗</a>
+      <a href="https://vaanig-spring-boa-26a.notion.site/Leave-Management-System-PRD-30b00c0515c480b8b5fefe82d73f739d" target="_blank" rel="noreferrer" data-prd-name="LMS_PRD" style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:8,fontSize:11.5,color:"var(--plum)",fontFamily:"var(--l)",textDecoration:"none",fontWeight:600}}>Open full PRD in Notion ↗︎</a>
     </div>
     <div className="mose"><h3 className="mosh">What I Built</h3>
       <p style={{fontSize:13,color:"var(--ink-mu)",marginBottom:10,fontWeight:300}}>Full-stack LMS across in-ops mobile app and web-based Employee Self-Service Portal, built on Replit:</p>
@@ -1458,7 +1485,7 @@ function B2BModal(){return(<>
       <LoadingIframe src="https://v0-b2-b-customer-record.vercel.app/" title="B2B Customer Record"/>
     </div>
     <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="v0" size={16}/>B2B Customer Record</div>
-    <a href="https://v0-b2-b-customer-record.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+    <a href="https://v0-b2-b-customer-record.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
   </div>
   <div className="mob">
     <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1478,7 +1505,7 @@ function B2BModal(){return(<>
       <div className="eml"><LogoSVG tool="Notion" size={16}/>Invoice Creation & Email Dispatch for B2B Customers — PRD</div>
       <LoadingIframe src="https://vaanig-spring-boa-26a.notion.site/ebd//29300c0515c480fba1f9e714d5955d6a" title="B2B PRD" style={{height:"calc(100% + 60px)",marginTop:"-1px"}}/>
     </div>
-            <a href="https://vaanig-spring-boa-26a.notion.site/Invoice-Creation-Email-Dispatch-for-B2B-Customers-PRD-29300c0515c480fba1f9e714d5955d6a" target="_blank" rel="noreferrer" data-prd-name="B2B_Invoice_PRD" style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:8,fontSize:11.5,color:"var(--plum)",fontFamily:"var(--l)",textDecoration:"none",fontWeight:600}}>Open full PRD in Notion ↗</a>
+            <a href="https://vaanig-spring-boa-26a.notion.site/Invoice-Creation-Email-Dispatch-for-B2B-Customers-PRD-29300c0515c480fba1f9e714d5955d6a" target="_blank" rel="noreferrer" data-prd-name="B2B_Invoice_PRD" style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:8,fontSize:11.5,color:"var(--plum)",fontFamily:"var(--l)",textDecoration:"none",fontWeight:600}}>Open full PRD in Notion ↗︎</a>
     </div>
     <div className="mose"><h3 className="mosh">The Opportunity</h3><div className="mot"><p>Integrating B2B invoice creation and dispatch into the CRM would centralise both revenue streams under one system of record — enabling analytics, automation, and future extensions (GST pipeline, reminders, reporting) on top of a unified data layer.</p></div></div>
     <div className="mose"><h3 className="mosh">What I Built</h3>
@@ -1490,7 +1517,7 @@ function B2BModal(){return(<>
           <LoadingIframe src="https://v0-invoice-module-requirements.vercel.app/" title="Invoice Module"/>
         </div>
         <div className="eml" style={{position:"absolute",top:10,left:10,zIndex:3}}><LogoSVG tool="v0" size={16}/>New Invoice — Add, Preview, Send</div>
-        <a href="https://v0-invoice-module-requirements.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗</a>
+        <a href="https://v0-invoice-module-requirements.vercel.app/" target="_blank" rel="noreferrer" className="emo" style={{position:"absolute",top:10,right:10,zIndex:3}}>Open ↗︎</a>
       </div>
     </div>
     <div className="mose"><h3 className="mosh">How I Led the Build</h3><div className="mot"><p>A region head during the walkthrough and user testing complimented the product for being intuitive — exactly the signal you want from the user you built it for. Iterations are ongoing: recently collaborated with the CFO and Accounts Head to add a Credit Note feature, expanding the module's billing capabilities.</p></div></div>
@@ -1526,7 +1553,7 @@ const ANALYSES=[
   {id:"support-agent",company:"B2B SaaS",type:"Launch Strategy · Case Study",title:"The AI Agent the Average Said Not to Build",
    preview:"Only 25% of tickets could be automated, so the average said don't build. For the smallest, highest-churn customers it was 60%. I turned a cost project into a retention bet, then planned how to launch the agent without ever leaving a customer worse off.",
    ctaLabel:"Read the Playbook",tools:["Claude"],chips:["Agentic AI","Trust & Safety","Ops Maths"],
-   cardImage:"/images/support-agent-card.png",cardImageStyle:{objectFit:"contain",background:"#4A0C12"},cardImageMobile:"/images/support-agent-card-m.png",playbookPdf:"https://drive.google.com/file/d/1L2sZ3GtzBJampJdctywXFPbhERbAmqnq/preview",
+   cardImage:"/images/agent-playbook.png",cardImageStyle:{width:"100%",objectFit:"cover",objectPosition:"top",background:"#F9F7F1"},cardImageClass:"an-img-m",
    sc:{"--sc":"rgba(96,18,24,.93)","--sm":"rgba(96,18,24,.45)","--sch":"rgba(96,18,24,.97)","--smh":"rgba(96,18,24,.82)"}},
   {id:"multiplayer",company:"Multiplayer Gaming",type:"Product Case Study",title:"Improving Player Retention in a Multiplayer Game",
    preview:"D30 retention declining 28% → 18% over 6 months. Lifecycle analysis, feature decomposition, cohort reasoning, and a prioritised hypothesis framework.",
@@ -1581,8 +1608,8 @@ function MoveChips({items}){
     {items.map(([label,from,to],i)=><span key={i} className="an-chip">{label&&<span>{label}</span>}<span>{from}</span><span className="an-chip-ar">→</span><strong>{to}</strong></span>)}
   </div>);
 }
-function OpenPill({href,prd,label="Open ↗",style={}}){
-  return <a href={href} target="_blank" rel="noreferrer" className="emo" data-prd-name={prd} style={{position:"absolute",top:10,right:10,zIndex:3,...style}}>{label}</a>;
+function OpenPill({href,prd,label="Open ↗︎",style={},className=""}){
+  return <a href={href} target="_blank" rel="noreferrer" className={"emo "+className} data-prd-name={prd} style={{position:"absolute",top:10,right:10,zIndex:3,...style}}>{label}</a>;
 }
 const AN_CSS=`
 .an-chips{display:flex;flex-wrap:wrap;gap:6px;}
@@ -1640,24 +1667,16 @@ const AN_CSS=`
   .an-areas{grid-template-columns:1fr;}
   .an-phones{align-items:flex-start;padding-top:58px;}
   .hg-card-an.an-img-card{min-height:540px!important;}
-  .an-img-m{object-position:50% 64px!important;padding:0 14px;box-sizing:border-box;}
+  .an-img-m{object-position:50% 54px!important;}
   .hg-card-an.an-img-card .hgsc{background:linear-gradient(to top,var(--sc,.9)0%,var(--sc,.9)42%,var(--sm,.55)62%,transparent 80%)!important;}
 }
 `;
 
-const SA_PLAYBOOK_LIVE="https://claude.ai/artifact/Bb1Kit8kjLgz6wEpSrSxsu";
+const SA_PLAYBOOK_PDF="https://drive.google.com/file/d/1L2sZ3GtzBJampJdctywXFPbhERbAmqnq/view?usp=drive_link";
 const SA_CSS=`
-.sa-panel{position:absolute;inset:0;background:radial-gradient(120% 140% at 85% 0%,#5E1018 0%,#3A0A10 45%,#14070A 100%);overflow:hidden;}
-.sa-panel::after{content:'';position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.06);box-shadow:0 0 0 90px rgba(255,255,255,.015);}
-.sa-nums{position:absolute;left:44px;top:38px;display:flex;align-items:flex-end;gap:42px;}
-.sa-n{font-family:var(--h);line-height:.9;font-weight:600;letter-spacing:-2px;}
-.sa-n.dim{font-size:72px;color:rgba(250,247,241,.35);font-weight:400;}
-.sa-n.hi{font-size:118px;color:#FAF7F1;}
-.sa-lb{font-family:var(--l);font-size:10.5px;letter-spacing:2px;text-transform:uppercase;margin-top:10px;font-weight:600;}
-.sa-flow{position:absolute;left:44px;top:206px;display:flex;align-items:center;gap:12px;font-family:var(--l);font-size:13px;font-weight:600;color:rgba(250,247,241,.82);}
-.sa-flow i{width:8px;height:8px;border-radius:50%;background:#F2B8C0;display:block;}
-.sa-flow i.o{background:none;border:1.5px solid #F2B8C0;}
-.sa-flow b{width:70px;height:1px;background:rgba(242,184,192,.3);display:block;}
+.sa-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;}
+.sa-scroll img{width:100%;display:block;}
+.sa-sg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;}
 .sa-tests{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
 .sa-test{display:flex;gap:9px;align-items:flex-start;padding:10px 13px;background:var(--paper);border:1px solid var(--rule);border-radius:11px;font-size:12.5px;line-height:1.55;color:var(--ink-mid);font-weight:300;}
 .sa-test strong{color:var(--ink);font-weight:600;}
@@ -1680,27 +1699,12 @@ const SA_CSS=`
   .sa-tests,.sa-lessons{grid-template-columns:1fr;}
   .sa-calc{grid-template-columns:1fr;}
   .sa-ar{justify-content:center;transform:rotate(90deg);height:14px;}
-  .sa-nums{left:24px;top:30px;gap:26px;}
-  .sa-n.dim{font-size:48px;}.sa-n.hi{font-size:80px;}
-  .sa-flow{left:24px;top:170px;font-size:11.5px;gap:8px;}.sa-flow b{width:28px;}
+  .sa-open{right:64px!important;}
 }
 `;
 
-function SAPanel(){
-  return(
-    <div className="sa-panel">
-      <div className="sa-nums">
-        <div><div className="sa-n dim">25%</div><div className="sa-lb" style={{color:"rgba(250,247,241,.5)"}}>all customers</div></div>
-        <div><div className="sa-n hi">60%</div><div className="sa-lb" style={{color:"#F2B8C0"}}>highest-churn segment</div></div>
-      </div>
-      <div className="sa-flow"><i/>ask<b/><i/>fetch<b/><i className="o"/>act or hand off</div>
-    </div>
-  );
-}
-
 function SupportAgentModal({item,onClose}){
   useEffect(()=>{document.body.style.overflow="hidden";return()=>{document.body.style.overflow="";};},[]);
-  const pdf=item&&item.playbookPdf;
   const tests=[["Read-only:","shows an invoice, never changes, cancels or refunds one"],["Scoped","to the signed-in user's own account"],["Fetched","from the billing system, never generated"],["Handed to a human","the moment it becomes a dispute"]];
   const steps=[["Offline:","replay past tickets against a regression test set."],["Shadow mode:","the agent drafts answers beside human agents; customers never see them."],["Canary:","live for 5 to 10% of the segment."],["25%, then 50%:","each step held until the guardrails can be read."],["Everyone in the segment.",""]];
   const calc=[["P95 overnight escalations","40",""],["Morning capacity","8 human agents × 5 tickets an hour","= 40 an hour from 8 AM"],["Clears by","about 9 AM",""],["Commitment","Promise 10 AM, aim for 9.","Tighten to 9:30 after a month above 98%."]];
@@ -1710,9 +1714,9 @@ function SupportAgentModal({item,onClose}){
       <style>{SA_CSS}</style>
       <div className="modal" onClick={e=>e.stopPropagation()}>
         <button className="moc" onClick={onClose}>×</button>
-        <div className="mohe" style={{padding:0,overflow:"hidden",position:"relative",height:260,background:"linear-gradient(135deg,#3A0A10,#14070A)"}}>
-          {pdf?<LoadingIframe src={pdf} title="AI Support Agent Launch Playbook"/>:<SAPanel/>}
-          <OpenPill href={SA_PLAYBOOK_LIVE} prd="AI_Support_Agent_Playbook"/>
+        <div className="mohe" style={{padding:0,overflow:"hidden",position:"relative",height:260,background:"var(--iv)"}}>
+          <div className="sa-scroll"><img src="/images/agent-playbook.png" alt="AI Support Agent Launch Playbook, one-page summary" loading="lazy" decoding="async"/></div>
+          <OpenPill href={SA_PLAYBOOK_PDF} prd="AI_Support_Agent_Playbook" className="sa-open"/>
         </div>
         <div className="mob">
           <div className="modal-head-row" style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:20,marginBottom:24,paddingBottom:24,borderBottom:"1px solid var(--rule)"}}>
@@ -1739,7 +1743,7 @@ function SupportAgentModal({item,onClose}){
 
           <div className="mose"><h3 className="mosh">How I'd Know It Works</h3>
             <div style={{marginBottom:14,padding:"12px 16px",background:"rgba(42,92,74,.06)",borderRadius:10,border:"1px solid rgba(42,92,74,.18)"}}><div className="ms" style={{color:"var(--forest)"}}>Primary Metric</div><div style={{fontSize:14,fontWeight:600,color:"var(--forest)",lineHeight:1.5}}>Churn against a control group</div></div>
-            <div className="an-sg">
+            <div className="an-sg sa-sg">
               <div style={{background:"var(--paper)",border:"1px solid var(--rule)"}}><div className="ms">Supporting</div><ul className="moli" style={{marginTop:4}}>{["True resolution: no repeat ticket on the topic within 7 days","Cost to serve, and whether freed human-agent time speeds up complex cases","Product activation"].map(s=><li key={s}>{s}</li>)}</ul></div>
               <div style={{background:"rgba(184,134,46,.06)",border:"1px solid rgba(184,134,46,.18)"}}><div className="ms" style={{color:"var(--gold)"}}>Guardrail Metrics</div><ul className="moli" style={{marginTop:4}}>{["Wrong-answer rate from audits","Escalations","Reopened tickets"].map(g=><li key={g}>{g}</li>)}</ul></div>
             </div>
@@ -1896,12 +1900,12 @@ function LegistifyModal({onClose}){
                 <div style={{fontFamily:"var(--h)",fontSize:15.5,fontWeight:600,color:"var(--ink)",marginBottom:2}}>Insights & Recommendations</div>
                 <div style={{fontSize:12.5,color:"var(--ink-mu)",fontWeight:300,lineHeight:1.5}}>Full evidence, the build plan behind each bet, and assumptions</div>
               </div>
-              <span className="emo" style={{position:"static",flexShrink:0}}>Open ↗</span>
+              <span className="emo" style={{position:"static",flexShrink:0}}>Open ↗︎</span>
             </a>
             <a href={LG_DICTIONARY} target="_blank" rel="noreferrer" data-prd-name="Legistify_Metric_Dictionary" className="an-link-card">
               <LogoSVG tool="Claude" size={30}/>
               <div style={{flex:1,minWidth:0,fontFamily:"var(--h)",fontSize:15,fontWeight:600,color:"var(--ink)",lineHeight:1.25}}>Metric Dictionary</div>
-              <span className="emo" style={{position:"static",flexShrink:0}}>Open ↗</span>
+              <span className="emo" style={{position:"static",flexShrink:0}}>Open ↗︎</span>
             </a>
             </div>
           </div>
@@ -1925,7 +1929,7 @@ function PhoneProto({src,title}){
       {h>0&&<div style={{position:"absolute",inset:0,overflow:"hidden"}}><LoadingIframe src={src} title={title} style={{width:VW,height:Math.round(h/sc),transform:`scale(${sc})`,transformOrigin:"top left"}}/></div>}
       <a href={src} target="_blank" rel="noreferrer" className="fa-full" aria-label="Open the prototype full screen">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-        <span>Open full screen ↗</span>
+        <span>Open full screen ↗︎</span>
       </a>
     </div>
   );
@@ -1952,7 +1956,7 @@ function FieldAssistModal({onClose}){
     <div className="mob">
       {!desk&&(
         <div className="mose">
-          <a href={FA_PROTO} target="_blank" rel="noreferrer" className="nc" style={{display:"block",textAlign:"center",padding:"14px 20px",fontSize:13}}>Try the live prototype ↗</a>
+          <a href={FA_PROTO} target="_blank" rel="noreferrer" className="nc" style={{display:"block",textAlign:"center",padding:"14px 20px",fontSize:13}}>Try the live prototype ↗︎</a>
           <HorizScrollCarousel images={FA_SHOTS}/>
         </div>
       )}
@@ -2098,7 +2102,7 @@ function AnalysisCard({item,onClick}){
             <div className="an-phones">{item.cardImages.map(src=><img key={src} src={src} alt="" loading="lazy" decoding="async"/>)}</div>
           </div>
         ):item.cardImage?(
-          <picture style={{display:"contents"}}>{item.cardImageMobile&&<source media="(max-width:420px)" srcSet={item.cardImageMobile}/>}<img className={item.cardImageMobile?"an-img-m":undefined} src={item.cardImage} alt="" loading="lazy" decoding="async" style={{objectPosition:"left top",...(item.cardImageStyle||{})}}/></picture>
+          <picture style={{display:"contents"}}><img className={item.cardImageClass} src={item.cardImage} alt="" loading="lazy" decoding="async" style={{objectPosition:"left top",...(item.cardImageStyle||{})}}/></picture>
         ):item.sheetUrl?(
           <LoadingIframe src={item.sheetUrl.replace(/\/edit.*$/,"/preview")+(item.sheetUrl.includes("gid=")?"?"+item.sheetUrl.split("?")[1]:"")} title="Sheet" style={{width:"150%",height:"150%",transform:"scale(.68)",transformOrigin:"top left",pointerEvents:"none"}}/>
         ):item.embedLink?(
@@ -2216,7 +2220,7 @@ function AboutWithQuote(){
           <h2 style={{fontFamily:"var(--h)",fontSize:"clamp(22px,2.2vw,30px)",fontWeight:600,color:"var(--ink)",lineHeight:1.18,letterSpacing:-.4,marginBottom:18}}>Championing users. Catalysing systems. <em style={{fontStyle:"italic",color:"var(--plum)",fontWeight:500}}>Honing the craft.</em></h2>
           <p style={{fontSize:13.5,color:"var(--ink-mid)",lineHeight:1.85,fontWeight:300,marginBottom:14}}>Systems first, details always, design in every decision. I take a product from the first stakeholder room through prototypes and engineering sprints, then run the UAT myself, so the bugs that would break the experience are caught before a single user meets them. By launch, the story of why it exists is as ready as the product.</p>
           <div className="abs" style={{fontSize:13.5}}>Founders want outcomes. Engineers want clarity. On-ground teams want something that holds up on their busiest day. My work is bringing all three to one product, and staying until it earns its place in their day.</div>
-          <div className="abtg" style={{marginTop:18}}><span className="abt ft">AI-First Workflow</span><span className="abt">B.Tech CSE + MBA</span><span className="abt">Published ML Researcher</span></div>
+          <div className="abtg" style={{marginTop:18}}><span className="abt ft">Building Agentic AI</span><span className="abt">B.Tech CSE + MBA</span><span className="abt">Published ML Researcher</span></div>
         </div>
       </div>
     </section>
